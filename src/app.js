@@ -75,6 +75,33 @@ function collection() {
     <div class="filter-row"><label for="platform-filter">${icon('filter',16)} Platform</label><select id="platform-filter">${['All','PC','PS5','Xbox'].map(p => `<option ${p === state.platform ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
     <div class="card-grid">${list.map(s => card(s, games)).join('')}</div>${list.length ? '' : '<p class="empty">No matching saves. Try a different search or platform.</p>'}</section>`;
 }
+function credits() {
+  const contributors = {
+    'Elden Ring': { cover: 'SteamGridDB · ABH20', logo: 'Steam' },
+    'Cyberpunk 2077': { cover: 'SteamGridDB · Lukar' },
+    'Silksong': { cover: 'SteamGridDB · Luckspeare', logo: 'SteamGridDB · eragonjkee' },
+    'God of War Ragnarök': { cover: 'Steam · publisher gameplay screenshot' },
+    'Resident Evil 4': { cover: 'SteamGridDB · CluckenDip' },
+    'Baldur’s Gate 3': { cover: 'Steam', logo: 'SteamGridDB · CluckenDip' }
+  };
+  const link = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '';
+  return `<section class="credits-section" aria-labelledby="credits-title">
+    <h2 id="credits-title">Artwork &amp; credits</h2>
+    <p>SaveState is an independent, free, noncommercial community resource for discovering and sharing game saves. Game titles, artwork, logos, screenshots and trademarks belong to their respective rights holders. SaveState is not affiliated with or endorsed by the game publishers, Steam, Valve or SteamGridDB.</p>
+    <p>Thank you to the game creators and the SteamGridDB community contributors whose artwork helps players recognize their games.</p>
+    <div class="credits-grid">${Object.entries(catalog).map(([game, entry]) => {
+      const credit = contributors[game] || {}, metadata = steamMetadata[entry.slug];
+      return `<article class="credit-item"><h3>${esc(game)}</h3>
+        ${metadata?.publishers?.length ? `<p class="muted">Publisher: ${esc(metadata.publishers.join(', '))}</p>` : ''}
+        <p>Cover: ${link(entry.gridPage, credit.cover || 'Source')}</p>
+        ${entry.logoPage ? `<p>Logo: ${link(entry.logoPage, credit.logo || 'Source')}</p>` : ''}
+        ${metadata?.screenshotSource ? `<p>Screenshot: ${link(metadata.screenshotSource, 'Steam source')}</p>` : ''}
+        ${metadata?.storeUrl ? `<p>Game information: ${link(metadata.storeUrl, 'Steam store')}</p>` : ''}
+      </article>`;
+    }).join('')}</div>
+    <p class="muted">Source attribution does not imply that artwork is in the public domain or that a license has been granted. For artwork concerns, please contact the maintainer privately via ${link('https://github.com/soggybiscuits', 'GitHub profile contact options')} if available, or use ${link('https://github.com/soggybiscuits/savestate/issues/new', 'repository issues')} for non-sensitive credit corrections. Do not post private contact details or legal documents in public issues.</p>
+  </section>`;
+}
 function otherView() {
   if (state.view === 'Requests' || state.view === 'My Uploads') {
     const request = state.view === 'Requests', items = request ? state.requests : state.uploads;
@@ -83,7 +110,7 @@ function otherView() {
       ${items.map(x => `<p class="empty">${esc(x)} · Draft</p>`).join('')}</section>`;
   }
   if (state.view === 'Settings') return `<section><div class="section-heading"><h1>Settings</h1></div><label class="setting"><input type="checkbox" id="motion" ${state.reduced ? 'checked' : ''}> Reduce motion</label></section>`;
-  return `<section><div class="section-heading"><h1>Help</h1></div><div class="empty"><h2>About this prototype</h2><p>Browse demo saves, filter by platform, and bookmark saves to your library. Downloads and uploads are previews until a backend is approved.</p></div></section>`;
+  return `<section><div class="section-heading"><h1>Help</h1></div><div class="empty"><h2>About this prototype</h2><p>Browse demo saves, filter by platform, and bookmark saves to your library. Downloads and uploads are previews until a backend is approved.</p></div>${credits()}</section>`;
 }
 function render() {
   app.innerHTML = `<header class="topbar">

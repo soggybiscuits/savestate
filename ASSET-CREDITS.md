@@ -1,5 +1,7 @@
 # Asset credits
 
+SaveState is an independent, free, noncommercial community game-save resource. Game titles, artwork and trademarks remain the property of their respective rights holders. SaveState is not affiliated with or endorsed by game publishers, Valve, Steam or SteamGridDB. Public artwork attribution is available in the site's Help section. For artwork concerns, contact the maintainer privately through available [GitHub profile contact options](https://github.com/soggybiscuits), or use [repository issues](https://github.com/soggybiscuits/savestate/issues/new) for non-sensitive credit corrections. Do not submit private information in public issues.
+
 The following assets are used in the Phase 1 prototype. Game artwork and trademarks belong to their respective owners. SteamGridDB contributors are credited on the linked asset pages.
 
 | Game | Cover source | Logo source | Screenshot and metadata |

@@ -94,3 +94,17 @@ test('game details, upload preview, activity and preferences', async ({ page }) 
   await page.getByRole('button', { name: 'View all →' }).click();
   await expect(page.getByRole('dialog', { name: 'Activity Feed' })).toBeVisible();
 });
+
+
+test('public artwork credits identify sources without changing the homepage', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.credits-section')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Artwork & credits' })).toBeVisible();
+  await expect(page.locator('.credit-item')).toHaveCount(6);
+  await expect(page.getByRole('link', { name: 'SteamGridDB · ABH20' })).toHaveAttribute('href', 'https://www.steamgriddb.com/grid/244054');
+  await expect(page.getByRole('link', { name: 'repository issues' })).toHaveAttribute('href', 'https://github.com/soggybiscuits/savestate/issues/new');
+  await expect(page.locator('.credits-section')).toContainText('not affiliated');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
+});

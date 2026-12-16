@@ -355,3 +355,13 @@ body {
   .rail-more { float: right; }
   .hero-art::after { background: linear-gradient(90deg,#141416ed,#141416a8 60%,#14141650); }
 }
+
+/* Public attribution — inside Help, without changing dashboard geometry. */
+.credits-section { padding: 16px; margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.credits-section h2 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+.credits-section p { font-size: 13px; line-height: 1.6; margin: 8px 0; }
+.credits-section a { color: var(--yellow); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.credits-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 10px; margin: 16px 0; }
+.credit-item { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--background); }
+.credit-item h3 { margin: 0 0 5px; font-size: 14px; font-weight: 600; }
+.credit-item p { font-size: 12px; margin: 4px 0; }
