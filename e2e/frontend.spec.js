@@ -5,12 +5,12 @@ for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['1
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Elden Ring' })).toBeVisible();
-    await expect(page.locator('.save-card')).toHaveCount(5);
+    await expect(page.locator('.save-card')).toHaveCount(10);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const broken = await page.locator('img').evaluateAll(imgs => imgs.filter(i => !i.complete || !i.naturalWidth).length);
     expect(broken).toBe(0);
     if (width > 820) {
-      const boxes = await Promise.all(['.sidebar','.rail','.recent .save-card','.rail-panel:first-child','.rail-panel:last-child'].map(s => page.locator(s).first().boundingBox()));
+      const boxes = await Promise.all(['.sidebar','.rail','.recent .save-card:last-child','.rail-panel:first-child','.rail-panel:last-child'].map(s => page.locator(s).first().boundingBox()));
       const [left, rail, card, top, activity] = boxes;
       const bottom = box => box.y + box.height;
       expect(Math.abs(rail.width - left.width)).toBeLessThanOrEqual(1);
@@ -18,14 +18,23 @@ for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['1
       expect(Math.abs(bottom(left) - bottom(card))).toBeLessThanOrEqual(1);
       expect(Math.abs(bottom(left) - bottom(activity))).toBeLessThanOrEqual(1);
       expect(Math.abs(top.height - activity.height)).toBeLessThanOrEqual(1);
+      if (width >= 1440) {
+        const cards = await page.locator('.recent .save-card').evaluateAll(els => els.map(el => { const r = el.getBoundingClientRect(); return { y:r.y, height:r.height }; }));
+        expect(Math.abs(cards[0].y - cards[4].y)).toBeLessThanOrEqual(1);
+        expect(cards[5].y).toBeGreaterThan(cards[0].y);
+        expect(Math.abs(cards[5].y - cards[9].y)).toBeLessThanOrEqual(1);
+        expect(Math.abs(cards[0].height - cards[9].height)).toBeLessThanOrEqual(1);
+        if (width === 2560) expect(left.width).toBeGreaterThanOrEqual(299);
+      }
+      await expect(page.locator('.recent .card-body').first()).toHaveCSS('position','absolute');
       for (const panel of await page.locator('.rail-panel').all()) {
         const fits = await panel.evaluate(el => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1);
         expect(fits).toBe(true);
       }
-      await expect(page.locator('.cover-art .art-image').first()).toHaveCSS('object-fit','contain');
-      await expect(page.locator('.nav-item').first()).toHaveCSS('font-size','13px');
-      await expect(page.locator('.nav-item svg').first()).toHaveCSS('width','16px');
-      await expect(page.locator('.section-heading h2').first()).toHaveCSS('font-size','19px');
+      await expect(page.locator('.cover-art .art-image').first()).toHaveCSS('object-fit','cover');
+      await expect(page.locator('.nav-item').first()).toHaveCSS('font-size',width >= 1800 ? /^(1[5-9](\.\d+)?|20)px$/ : '13px');
+      await expect(page.locator('.nav-item svg').first()).toHaveCSS('width',width >= 1800 ? '24px' : '16px');
+      await expect(page.locator('.section-heading h2').first()).toHaveCSS('font-size',width >= 1800 ? /^(2[2-8](\.\d+)?)px$/ : '19px');
       for (const selector of ['.sidebar','.hero','.search','.save-card','.rail-panel']) {
         await expect(page.locator(selector).first()).toHaveCSS('border-top-left-radius','12px');
       }
@@ -54,6 +63,10 @@ test('search, filtering and empty state', async ({ page }) => {
   await page.getByRole('searchbox').press('Enter');
   await expect(page.locator('.save-card')).toHaveCount(2);
   await page.locator('#platform-filter').selectOption('PS5');
+  await expect(page.locator('.save-card')).toHaveCount(1);
+  await page.locator('#platform-filter').selectOption('PS4');
+  await expect(page.locator('.save-card')).toHaveCount(1);
+  await page.locator('#platform-filter').selectOption('Xbox');
   await expect(page.getByText('No matching saves.')).toBeVisible();
 });
 test('drafts, demo downloads and mobile navigation', async ({ page }) => {
@@ -102,9 +115,14 @@ test('public artwork credits identify sources without changing the homepage', as
   await expect(page.locator('.credits-section')).toHaveCount(0);
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Artwork & credits' })).toBeVisible();
-  await expect(page.locator('.credit-item')).toHaveCount(6);
-  await expect(page.getByRole('link', { name: 'SteamGridDB · ABH20' })).toHaveAttribute('href', 'https://www.steamgriddb.com/grid/244054');
+  await expect(page.locator('.credit-item')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'repository issues' })).toHaveAttribute('href', 'https://github.com/soggybiscuits/savestate/issues/new');
   await expect(page.locator('.credits-section')).toContainText('not affiliated');
+  await page.getByRole('button', { name: 'Discover', exact: true }).click();
+  await expect(page.locator('.brand')).toContainText('SAVESTATE');
+  await expect(page.locator('[data-view="My Uploads"] + .side-new')).toBeVisible();
+  await page.getByRole('button', { name: 'View Details' }).click();
+  await page.getByText('Artwork & source credits', { exact: true }).click();
+  await expect(page.getByRole('link', { name: 'SteamGridDB · ABH20' })).toHaveAttribute('href', 'https://www.steamgriddb.com/grid/244054');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
 });
