@@ -277,3 +277,21 @@ body { background: radial-gradient(ellipse at 73% -10%, #ecb94120 0, transparent
   .primary, .secondary { font-size: 12px; padding: 0 9px; }
   .rail-panel { padding: 14px; }
 }
+
+/* Local, sourced artwork fills the existing V4.3 panels. */
+.art-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-art { padding: 0; background: #101415; }
+.hero-art .art-image { inset: 0 0 0 auto; width: 80%; object-position: center; }
+.hero-art::after { background: linear-gradient(90deg,#101415 0%,#101415f5 21%,#111719ba 38%,#11171935 59%,transparent 76%); }
+.hero-logo img { display: block; width: clamp(235px,24vw,430px); height: clamp(50px,5.2vw,88px); object-fit: contain; object-position: left center; }
+.save-card .card-body { background: linear-gradient(transparent,#101113ef 38%); }
+.rank-list button img { padding: 0; object-fit: cover; }
+.detail-shot { display: block; width: 100%; border-radius: 8px; margin-top: 12px; }
+.source-links { font-size: 12px; }
+.source-links a { color: var(--yellow); }
+dialog { max-height: calc(100vh - 28px); overflow: auto; }
+@media (max-width: 600px) {
+  .hero-art .art-image { width: 100%; }
+  .hero-art::after { background: linear-gradient(90deg,#101415ed,#101415a8 60%,#10141550); }
+  .hero-logo img { width: min(220px,100%); height: 50px; }
+}

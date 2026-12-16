@@ -31,7 +31,7 @@ for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['1
 test('carousel, details, bookmarks and library', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Next top save' }).click();
-  await expect(page.locator('.hero h1')).toHaveText('Silksong');
+  await expect(page.locator('.hero').getByRole('heading', { name: 'Silksong' })).toBeVisible();
   await page.getByRole('button', { name: 'Previous top save' }).click();
   await page.getByRole('button', { name: 'View Details' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();

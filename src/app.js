@@ -1,5 +1,6 @@
 import { icon, mark } from './icons.js';
 import { saves, filterSaves, ranked, formatCount, wrapIndex } from './data.js';
+import { catalog, steamMetadata, assetUrl } from './catalog.js';
 
 const nav = [['Discover','compass'],['Games','games'],['Saves','saves'],['Requests','request'],['Library','library'],['My Uploads','upload'],['Settings','settings'],['Help','help']];
 const state = { view: 'Discover', index: 0, query: '', platform: 'All', bookmarks: [], requests: [], uploads: [], reduced: false };
@@ -23,7 +24,11 @@ function activityList() {
 }
 let timer, lastFocus, toastTimer;
 const ib = (name, label, action) => `<button class="icon-button" type="button" aria-label="${label}" data-action="${action}">${icon(name)}</button>`;
-const art = (s, hero = false) => `<div class="art ${s.tone} ${hero ? 'hero-art' : 'cover-art'}"><img class="art-symbol" src="./src/placeholder.svg" alt=""><span class="art-caption">Artwork placeholder</span></div>`;
+const art = (s, hero = false) => {
+  const entry = catalog[s.game];
+  if (!entry) return `<div class="art ${hero ? 'hero-art' : 'cover-art'}"><img class="art-symbol" src="./src/placeholder.svg" alt=""></div>`;
+  return `<div class="art ${hero ? 'hero-art' : 'cover-art'}"><img class="art-image" src="${assetUrl(hero ? entry.slug + '-screenshot.jpg' : entry.cover)}" alt=""></div>`;
+};
 function card(s, game = false) {
   return `<button class="save-card" ${game ? `data-game="${s.id}"` : `data-detail="${s.id}"`} type="button">
     ${art(s)}<span class="card-body"><span class="card-game">${esc(s.game)}</span><span class="card-title">${esc(s.title)}</span>
@@ -38,7 +43,7 @@ function sidebar() {
 function rail() {
   return `<aside class="rail" aria-label="Save activity">
     <section class="rail-panel"><div class="rail-heading">${icon('saves',16)}<h2>Top Saves</h2></div><p class="rail-note">This week · Demo</p>
-      <ol class="rank-list">${ranked(saves).slice(0,4).map(s => `<li><button data-detail="${s.id}" aria-label="${esc(s.game)} — ${esc(s.title)}" title="${esc(s.game)} — ${esc(s.title)}"><img src="./src/placeholder.svg" alt=""><span><strong>${esc(s.game)}</strong><span class="rank-save-title" title="${esc(s.title)}">${esc(s.title)}</span><small>${(s.downloads/1000).toFixed(1)}K downloads</small><i style="--progress:${s.downloads / 24812 * 100}%"></i></span></button></li>`).join('')}</ol></section>
+      <ol class="rank-list">${ranked(saves).slice(0,4).map(s => `<li><button data-detail="${s.id}" aria-label="${esc(s.game)} — ${esc(s.title)}" title="${esc(s.game)} — ${esc(s.title)}"><img src="${assetUrl(catalog[s.game].cover)}" alt=""><span><strong>${esc(s.game)}</strong><span class="rank-save-title" title="${esc(s.title)}">${esc(s.title)}</span><small>${(s.downloads/1000).toFixed(1)}K downloads</small><i style="--progress:${s.downloads / 24812 * 100}%"></i></span></button></li>`).join('')}</ol></section>
     <section class="rail-panel"><div class="rail-heading">${icon('clock',16)}<h2>Activity Feed</h2></div><p class="rail-note">Recent · Demo <button class="rail-more" data-action="activity">View all →</button></p>
       ${activityList()}
     </section></aside>`;
@@ -48,7 +53,7 @@ function hero() {
   return `<section class="hero-section" aria-label="Top Saves This Week">
     <div class="hero ${s.tone}">${art(s,true)}<div class="hero-content">
       <span class="eyebrow"><span class="eyebrow-line"></span> Top Saves This Week</span>
-      <h1>${esc(s.game)}</h1><p class="hero-title">${esc(s.title)}</p>
+      <h1 class="hero-logo">${catalog[s.game]?.logo ? `<img src="${assetUrl(catalog[s.game].logo)}" alt="${esc(s.game)}">` : esc(s.game)}</h1><p class="hero-title">${esc(s.title)}</p>
       <div class="hero-meta"><span>${esc(s.platform)}</span><span>${esc(s.category)}</span></div>
       <div class="hero-count">${icon('download',18)} ${formatCount(s.downloads)} Downloads <small>· Demo</small></div>
       <div class="hero-actions"><button class="primary" data-action="download">${icon('download',16)} Download Save</button>
@@ -107,8 +112,10 @@ function dialog(title, content) {
 function details(id) {
   const s = saves.find(x => x.id === id); if (!s) return;
   const bookmarked = state.bookmarks.includes(id);
+  const entry = catalog[s.game], metadata = entry && steamMetadata[entry.slug];
   dialog(s.game, `<p class="detail-title">${esc(s.title)}</p><div class="detail-meta"><span class="platform">${esc(s.platform)}</span> <span>${esc(s.category)} · v${esc(s.version)}</span></div>
     <p class="muted">Uploaded by ${esc(s.author)} · ${esc(s.age)}</p><p class="muted">${formatCount(s.downloads)} demo downloads</p>
+    ${metadata ? `<img class="detail-shot" src="${assetUrl(entry.slug + '-screenshot.jpg')}" alt="Steam screenshot of ${esc(s.game)}"><p class="muted">${esc(metadata.description)}</p><p class="source-links"><a href="${esc(metadata.storeUrl)}" target="_blank" rel="noopener noreferrer">Steam store</a> · <a href="${esc(entry.gridPage)}" target="_blank" rel="noopener noreferrer">Cover source</a></p>` : ''}
     <p>Installation instructions and files will be available after backend approval.</p>
     <div class="dialog-actions"><button class="primary" data-action="download">${icon('download',16)} Download Save</button>
     <button class="secondary" data-action="bookmark" data-id="${id}">${icon('bookmark',16)} ${bookmarked ? 'Remove bookmark' : 'Bookmark'}</button></div>`);
@@ -146,7 +153,9 @@ document.addEventListener('click', e => {
   if (b.dataset.view) { navigate(b.dataset.view); return; }
   if (b.dataset.game) {
     const game = saves.find(s => s.id === b.dataset.game)?.game;
-    if (game) dialog(game, `<p class="muted">Demo saves for this game</p><div class="dialog-options">${saves.filter(s => s.game === game).map(s => `<button class="secondary" data-detail="${s.id}">${esc(s.title)}</button>`).join('')}</div>`);
+    const entry = catalog[game], metadata = entry && steamMetadata[entry.slug];
+    if (game) dialog(game, `${metadata ? `<img class="detail-shot" src="${assetUrl(entry.slug + '-screenshot.jpg')}" alt="Steam screenshot of ${esc(game)}"><p class="muted">${esc(metadata.description)}</p><p class="source-links"><a href="${esc(metadata.storeUrl)}" target="_blank" rel="noopener noreferrer">Steam store</a></p>` : ''}
+      <p class="muted">Demo saves for this game</p><div class="dialog-options">${saves.filter(s => s.game === game).map(s => `<button class="secondary" data-detail="${s.id}">${esc(s.title)}</button>`).join('')}</div>`);
     return;
   }
   if (b.dataset.detail) { details(b.dataset.detail); return; }

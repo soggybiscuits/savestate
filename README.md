@@ -1,6 +1,6 @@
 # SaveState
 
-Phase 1 is a static, interactive game-save discovery prototype. All counts, activity, users and save records are illustrative demo data. Artwork is intentionally represented by neutral placeholders pending the owner's approved source. No save files are hosted or downloaded.
+Phase 1 is a static, interactive game-save discovery prototype. All counts, activity, users and save records are illustrative demo data. No save files are hosted or downloaded.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ The Pages workflow builds and tests on pushes to `main`, then publishes `dist/` 
 
 ## Prototype decisions
 
-- The approved reference guides spacing, hierarchy, colors and the three-column dashboard. The written design governs navigation and limits the right rail to 200px.
+- The approved reference guides spacing, hierarchy, colors and the three-column dashboard. The written design governs navigation and sets the desktop rail to 125px.
 - The hero cycles the three highest-ranked demo saves and pauses while focused or hovered. System and in-app reduced-motion settings disable cycling.
-- Neutral image placeholders are shared across the hero, cards and ranking thumbnails. Replace them with approved assets when the source is provided.
+- Covers and logos use SteamGridDB and Steam assets. Screenshots and descriptions come from Steam store data. See [asset credits](ASSET-CREDITS.md) for sources and redistribution considerations.
 - No backend, accounts, live statistics, file delivery or external services are implemented. Backend planning remains subject to owner approval.

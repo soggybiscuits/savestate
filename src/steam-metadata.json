@@ -1,0 +1,114 @@
+{
+  "elden-ring": {
+    "storeUrl": "https://store.steampowered.com/app/1245620/",
+    "publishers": [
+      "FromSoftware, Inc.",
+      "Bandai Namco Entertainment"
+    ],
+    "releaseDate": "24 Feb, 2022",
+    "screenshotSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_943bf6fe62352757d9070c1d33e50b92fe8539f1.1920x1080.jpg?t=1790290043",
+    "description": "THE CRITICALLY ACCLAIMED FANTASY ACTION RPG. Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.",
+    "name": "ELDEN RING",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "appId": 1245620,
+    "developers": [
+      "FromSoftware, Inc."
+    ]
+  },
+  "resident-evil": {
+    "storeUrl": "https://store.steampowered.com/app/2050650/",
+    "publishers": [
+      "CAPCOM Co., Ltd."
+    ],
+    "releaseDate": "Mar 23, 2023",
+    "screenshotSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_59d1b19964cc532213df92c8287b75a0bffeb33c.1920x1080.jpg?t=1772502922",
+    "description": "Survival is just the beginning. Six years have passed since the biological disaster in Raccoon City. Leon S. Kennedy, one of the survivors, tracks the president's kidnapped daughter to a secluded European village, where there is something terribly wrong with the locals.",
+    "name": "Resident Evil 4",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "appId": 2050650,
+    "developers": [
+      "CAPCOM Co., Ltd."
+    ]
+  },
+  "cyberpunk": {
+    "storeUrl": "https://store.steampowered.com/app/1091500/",
+    "publishers": [
+      "CD PROJEKT RED"
+    ],
+    "releaseDate": "9 Dec, 2020",
+    "screenshotSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_2f649b68d579bf87011487d29bc4ccbfdd97d34f.1920x1080.jpg?t=1794474878",
+    "description": "Cyberpunk 2077 is an open-world, action-adventure RPG set in the dark future of Night City — a dangerous megalopolis obsessed with power, glamor, and ceaseless body modification.",
+    "name": "Cyberpunk 2077",
+    "genres": [
+      "RPG"
+    ],
+    "appId": 1091500,
+    "developers": [
+      "CD PROJEKT RED"
+    ]
+  },
+  "baldurs-gate": {
+    "storeUrl": "https://store.steampowered.com/app/1086940/",
+    "publishers": [
+      "Larian Studios"
+    ],
+    "releaseDate": "Aug 3, 2023",
+    "screenshotSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_c73bc54415178c07fef85f54ee26621728c77504.1920x1080.jpg?t=1797422384",
+    "description": "Baldur’s Gate 3 is a story-rich, party-based RPG set in the universe of Dungeons &amp; Dragons, where your choices shape a tale of fellowship and betrayal, survival and sacrifice, and the lure of absolute power.",
+    "name": "Baldur's Gate 3",
+    "genres": [
+      "Adventure",
+      "RPG",
+      "Strategy"
+    ],
+    "appId": 1086940,
+    "developers": [
+      "Larian Studios"
+    ]
+  },
+  "god-of-war": {
+    "storeUrl": "https://store.steampowered.com/app/2322010/",
+    "publishers": [
+      "PlayStation Publishing LLC"
+    ],
+    "releaseDate": "Sep 19, 2024",
+    "screenshotSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/ss_7c59382e67eadf779e0e15c3837ee91158237f11.1920x1080.jpg?t=1776465233",
+    "description": "Kratos and Atreus embark on a mythic journey for answers before Ragnarök arrives – now on PC.",
+    "name": "God of War Ragnarök",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "appId": 2322010,
+    "developers": [
+      "Santa Monica Studio",
+      "Jetpack Interactive"
+    ]
+  },
+  "silksong": {
+    "storeUrl": "https://store.steampowered.com/app/1030300/",
+    "publishers": [
+      "Team Cherry"
+    ],
+    "releaseDate": "Sep 4, 2025",
+    "screenshotSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/26950369fe4b03c2268620eb9815c8a246aa0b06/ss_26950369fe4b03c2268620eb9815c8a246aa0b06.1920x1080.jpg?t=1797001238",
+    "description": "Discover a vast, haunted kingdom in Hollow Knight: Silksong! Explore, fight and survive as you ascend to the peak of a land ruled by silk and song.",
+    "name": "Hollow Knight: Silksong",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie"
+    ],
+    "appId": 1030300,
+    "developers": [
+      "Team Cherry"
+    ]
+  }
+}
