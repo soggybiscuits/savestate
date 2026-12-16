@@ -38,7 +38,7 @@ function sidebar() {
 function rail() {
   return `<aside class="rail" aria-label="Save activity">
     <section class="rail-panel"><div class="rail-heading">${icon('saves',16)}<h2>Top Saves</h2></div><p class="rail-note">This week · Demo</p>
-      <ol class="rank-list">${ranked(saves).slice(0,4).map(s => `<li><button data-detail="${s.id}" aria-label="${esc(s.game)} — ${esc(s.title)}"><img src="./src/placeholder.svg" alt=""><span><strong>${esc(s.game)}</strong><small>${(s.downloads/1000).toFixed(1)}K downloads</small><i style="--progress:${s.downloads / 24812 * 100}%"></i></span></button></li>`).join('')}</ol></section>
+      <ol class="rank-list">${ranked(saves).slice(0,4).map(s => `<li><button data-detail="${s.id}" aria-label="${esc(s.game)} — ${esc(s.title)}" title="${esc(s.game)} — ${esc(s.title)}"><img src="./src/placeholder.svg" alt=""><span><strong>${esc(s.game)}</strong><span class="rank-save-title" title="${esc(s.title)}">${esc(s.title)}</span><small>${(s.downloads/1000).toFixed(1)}K downloads</small><i style="--progress:${s.downloads / 24812 * 100}%"></i></span></button></li>`).join('')}</ol></section>
     <section class="rail-panel"><div class="rail-heading">${icon('clock',16)}<h2>Activity Feed</h2></div><p class="rail-note">Recent · Demo <button class="rail-more" data-action="activity">View all →</button></p>
       ${activityList()}
     </section></aside>`;
