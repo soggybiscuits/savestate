@@ -1,0 +1,6 @@
+# Roadmap
+1. Visual frontend prototype: static GitHub Pages-compatible application; implement navigation, search/filter demo data, carousel, game and save detail views, responsive layout. Use approved mockup and DESIGN.md. Run visual checks; request owner review before backend.
+2. Backend planning: shared game catalog, saves, platforms, regions/title IDs, versions, DLC, category, installation instructions, hashes, upload ownership, bookmarks, requests, weekly download counts, activity events. Supabase is a candidate; confirm before provisioning. Public browse/download, authenticated uploads.
+3. Security and moderation: private quarantine storage, server-side authorization, upload limits, malware screening, safe archive handling, no executable distribution, duplicate detection, privacy checks, reports and takedown process. Never expose service-role keys; enforce database/storage access policies. Only release approved files.
+4. Integrate authorized game metadata/artwork provider, verify usage terms and costs; no scraped assets without permission.
+5. Deploy via GitHub Pages; document configuration and setup. Test and verify actual deployment before claiming launch.
