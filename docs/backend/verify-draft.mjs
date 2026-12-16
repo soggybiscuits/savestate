@@ -38,6 +38,14 @@ try {
       ('00000000-0000-0000-0000-000000000001', 'Private closed request', 'closed');
   `);
   const rows = async sql => (await db.query(sql)).rows;
+  await assert.rejects(() => db.query(`insert into savestate_private.files
+    (save_id, bucket, object_key, byte_size, sha256, verified_format, validation_profile)
+    values ('30000000-0000-0000-0000-000000000001', 'quarantine', 'test', 1,
+      decode(repeat('00', 32), 'hex'), 'exe', 'test')`), /check constraint/);
+  await assert.rejects(() => db.query(`insert into savestate_private.upload_sessions
+    (save_id, owner_id, object_key, expected_bytes, declared_format, expires_at)
+    values ('30000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+      'test', 1, 'exe', now())`), /check constraint/);
   await db.exec('set role anon');
   assert.deepEqual((await rows('select title from public.saves order by title')).map(r => r.title), ['Public']);
   assert.equal((await rows('select * from public.weekly_counts')).length, 1);

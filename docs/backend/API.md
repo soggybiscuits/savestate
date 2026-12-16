@@ -25,7 +25,7 @@ All routes are proposals. No endpoints are deployed. Use JSON with a versioned `
 - Use a verified bearer token for authenticated routes. Never accept a client-supplied owner ID as authority. Moderation requires a server-side role check.
 - Return 400 for invalid input, 401 for missing or invalid authentication, 403 for disallowed actions, 404 for inaccessible resources, 409 for state conflicts and 429 for rate limits. Return a stable error code and request ID.
 - Bound page size to 50 initially. Use deterministic ordering and include filter values in cursor validation.
-- Upload creation accepts release ID, title, category, instructions, filename and declared size. Return an opaque session ID, expiring upload capability and required headers. Never expose permanent storage credentials.
+- Upload creation accepts release ID, title, category, instructions, filename, declared size and declared format. Enforce the [upload security policy](UPLOAD-SECURITY.md). Return an opaque session ID, expiring upload capability and required headers. Never expose permanent storage credentials.
 - Completion is idempotent. Verify object size and compute the hash on trusted infrastructure. Return processing state without private scanner details.
 - Download issuance checks current approval and clean file state. Return URL, expiry, and receipt ID. A URL cannot guarantee a completed download.
 - Use idempotency keys for retried creation operations. Limit body sizes, rate-limit expensive operations, and avoid logging tokens or signed URLs.

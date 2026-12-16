@@ -61,6 +61,8 @@ create table savestate_private.files (
   object_key text not null,
   byte_size bigint not null check (byte_size > 0),
   sha256 bytea not null check (octet_length(sha256) = 32),
+  verified_format text not null check (verified_format in ('zip','7z','rar','ps4_native','ps5_native')),
+  validation_profile text not null,
   scan_status text not null default 'pending' check (scan_status in ('pending','clean','rejected','error')),
   scanned_at timestamptz,
   unique (bucket, object_key)
@@ -73,6 +75,7 @@ create table savestate_private.upload_sessions (
   owner_id uuid not null references auth.users(id) on delete cascade,
   object_key text not null unique,
   expected_bytes bigint not null check (expected_bytes > 0),
+  declared_format text not null check (declared_format in ('zip','7z','rar','ps4_native','ps5_native')),
   expires_at timestamptz not null,
   state text not null default 'issued' check (state in ('issued','received','expired','rejected'))
 );

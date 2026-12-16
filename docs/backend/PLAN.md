@@ -22,6 +22,8 @@ The draft deliberately permits client writes only to a user's own bookmarks. Oth
 
 ## Access and security
 
+The [upload security policy](UPLOAD-SECURITY.md) defines the owner-requested allowlist, isolation requirements and release gates. Native console formats remain disabled until a specific format can be verified safely.
+
 - Enable RLS and explicitly grant only required operations. Keep private tables outside exposed schemas. Do not ship service-role or secret keys to GitHub Pages.
 - Use verified user identity for ownership. Never authorize using editable user metadata. Treat JWT claims as potentially stale. Require a fresh authorization check for moderation actions.
 - Upload endpoints validate identity, quotas, declared size and file policy before issuing a short-lived upload URL for a unique private quarantine path. Enforce bucket size limits independently.
