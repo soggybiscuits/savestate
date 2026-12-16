@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['mobile',390,844]]) {
+for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['1440p',2560,1440],['mobile',390,844]]) {
   test(`layout at ${name}`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
@@ -10,8 +10,20 @@ for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['m
     const broken = await page.locator('img').evaluateAll(imgs => imgs.filter(i => !i.complete || !i.naturalWidth).length);
     expect(broken).toBe(0);
     if (width > 820) {
-      const boxes = await Promise.all(['.sidebar','.rail'].map(s => page.locator(s).boundingBox()));
-      expect(Math.abs((boxes[0].y + boxes[0].height) - (boxes[1].y + boxes[1].height))).toBeLessThan(2);
+      const boxes = await Promise.all(['.sidebar','.rail','.recent .save-card','.rail-panel:first-child','.rail-panel:last-child'].map(s => page.locator(s).first().boundingBox()));
+      const [left, rail, card, top, activity] = boxes;
+      const bottom = box => box.y + box.height;
+      expect(Math.abs(rail.width - 125)).toBeLessThanOrEqual(1);
+      expect(Math.abs(bottom(left) - bottom(rail))).toBeLessThanOrEqual(1);
+      expect(Math.abs(bottom(left) - bottom(card))).toBeLessThanOrEqual(1);
+      expect(Math.abs(bottom(left) - bottom(activity))).toBeLessThanOrEqual(1);
+      expect(Math.abs(top.height - activity.height)).toBeLessThanOrEqual(1);
+      await expect(page.locator('.nav-item').first()).toHaveCSS('font-size','13px');
+      await expect(page.locator('.nav-item svg').first()).toHaveCSS('width','16px');
+      await expect(page.locator('.section-heading h2').first()).toHaveCSS('font-size','19px');
+      for (const selector of ['.sidebar','.hero','.search','.save-card','.rail-panel']) {
+        await expect(page.locator(selector).first()).toHaveCSS('border-top-left-radius','12px');
+      }
     }
     await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true });
   });
