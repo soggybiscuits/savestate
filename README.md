@@ -30,6 +30,8 @@ The Pages workflow builds and tests on pushes to `main`, then publishes `dist/` 
 
 ## Prototype decisions
 
+Phase 2 proposals are in the [backend plan](docs/backend/PLAN.md) and [API contract](docs/backend/API.md). The draft SQL can be checked locally with `npm run test:planning`. These checks use simulated Supabase roles and do not provision a project.
+
 - The approved reference guides spacing, hierarchy, colors and the three-column dashboard. The written design governs navigation and sets the desktop rail to 125px.
 - The hero cycles the three highest-ranked demo saves and pauses while focused or hovered. System and in-app reduced-motion settings disable cycling.
 - Covers and logos use SteamGridDB and Steam assets. Screenshots and descriptions come from Steam store data. See [asset credits](ASSET-CREDITS.md) for sources and redistribution considerations.
