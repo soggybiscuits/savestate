@@ -22,7 +22,7 @@ npm run test:browser
 npm run build
 ```
 
-Browser tests cover desktop at 1440×900 and 1920×1080, mobile at 390×844, carousel, search, filters, bookmarks, dialogs and drafts. Screenshots are saved under the ignored `test-results/` directory.
+Browser tests cover desktop at 1440×900, 1920×1080 and 2560×1440, mobile at 390×844, carousel, search, filters, bookmarks, dialogs and drafts. Screenshots are saved under the ignored `test-results/` directory.
 
 ## GitHub Pages
 
@@ -30,7 +30,7 @@ The Pages workflow builds and tests on pushes to `main`, then publishes `dist/` 
 
 ## Prototype decisions
 
-- The approved reference guides spacing, hierarchy, colors and the three-column dashboard. The written design governs navigation and sets the desktop rail to 125px.
+- The approved reference guides spacing, hierarchy, colors and the three-column dashboard. The written design governs navigation and sets the desktop right rail to the same width as the left sidebar.
 - The hero cycles the three highest-ranked demo saves and pauses while focused or hovered. System and in-app reduced-motion settings disable cycling.
 - Covers and logos use SteamGridDB and Steam assets. Screenshots and descriptions come from Steam store data. See [asset credits](ASSET-CREDITS.md) for sources and redistribution considerations.
 - No backend, accounts, live statistics, file delivery or external services are implemented. Backend planning remains subject to owner approval.
