@@ -16,7 +16,7 @@
   --line: #38393b;
   --panel: #1a1b1d;
   --side: clamp(180px, 13vw, 200px);
-  --rail: 125px;
+  --rail: var(--side);
 }
 * { box-sizing: border-box }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 73% -10%, #514021 0, transparent 21%), radial-gradient(ellipse at 38% 106%, #49371a 0, transparent 20%), var(--background); }
@@ -139,7 +139,7 @@ dialog p { margin: 10px 0; line-height: 1.5 }
 .toast.visible { opacity: 1 }
 @media (min-width: 1650px) { .layout { gap: 22px } .rail-panel { padding: 17px 14px } }
 @media (max-width: 1100px) {
-  :root { --side: 155px; --rail: 125px }
+  :root { --side: 155px; --rail: var(--side) }
   .layout, .topbar { gap: 12px; padding-left: 14px; padding-right: 14px }
   .brand { font-size: 21px; gap: 7px; padding: 0 }
   .nav-item { gap: 9px; padding: 0 9px }
@@ -294,4 +294,64 @@ dialog { max-height: calc(100vh - 28px); overflow: auto; }
   .hero-art .art-image { width: 100%; }
   .hero-art::after { background: linear-gradient(90deg,#101415ed,#101415a8 60%,#10141550); }
   .hero-logo img { width: min(220px,100%); height: 50px; }
+}
+
+/* V4.4 — symmetrical rails and artwork framing. */
+body {
+  background:
+    radial-gradient(ellipse at 72% -12%, #ecb94136 0%, #ecb9410c 26%, transparent 46%),
+    radial-gradient(ellipse at 38% 108%, #ecb94130 0%, #ecb94109 24%, transparent 43%),
+    var(--background);
+}
+.rail-panel { padding: 13px 12px; }
+.rail-heading { gap: 7px; }
+.rail-heading svg { width: 15px; height: 15px; }
+.rail-heading h2 { font-size: 14px; font-weight: 600; }
+.rail-note { font-size: 11px; margin: 6px 0 10px; }
+.rail-more { float: right; display: inline; margin-top: 0; font-size: 10px; }
+.rank-list button, .activity-list button { gap: 9px; padding: 9px 0; }
+.rank-list button img { width: 29px; height: 39px; flex: 0 0 29px; object-fit: contain; background: #18191b; }
+.rank-list strong, .activity-list strong { font-size: 12px; font-weight: 600; line-height: 1.3; overflow-wrap: normal; }
+.rank-list small, .activity-list small { font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }
+.rank-list .rank-save-title { font-size: 11px; }
+.rank-list i { height: 4px; margin-top: 6px; }
+.activity-icon { width: 25px; height: 25px; flex-basis: 25px; }
+.activity-icon svg { width: 13px; height: 13px; }
+.activity-list time { font-size: 10px; color: var(--stone); margin-top: 4px; }
+.activity-list button > span:last-child { min-width: 0; }
+.save-card .card-body {
+  position: relative;
+  bottom: auto; left: auto;
+  padding: 10px 10px 12px;
+  background: #18191b;
+  border-top: 1px solid #ffffff0b;
+  margin-top: auto;
+}
+.save-card .cover-art { padding-bottom: 0; background: #18191b; }
+.cover-art .art-image { object-fit: contain; object-position: center; }
+.cover-art .art-image[src$="god-of-war-screenshot.jpg"] { object-fit: cover; object-position: 50% 50%; }
+.hero-art .art-image { width: 100%; object-position: center 50%; }
+.hero-art::after { background: linear-gradient(90deg,#141416f7 0%,#141416eb 19%,#141416a3 37%,#14141629 61%,transparent 82%); }
+@media (min-width: 821px) {
+  .layout { grid-template-columns: var(--side) minmax(0,1fr) var(--side); }
+  .layout:has(.recent) { min-height: calc(100vh - 68px); }
+  .hero { min-height: clamp(320px,45vh,660px); }
+  .recent .card-grid { min-height: 0; }
+  .recent .save-card .cover-art { height: auto; min-height: 190px; aspect-ratio: auto; flex: 1 1 0; }
+  .recent .save-card .card-body { flex: 0 0 auto; }
+  .rail { grid-template-rows: repeat(2,minmax(min-content,1fr)); }
+  .rail-panel { display: flex; flex-direction: column; }
+  .rank-list, .activity-list { display: grid; grid-template-rows: repeat(4,minmax(min-content,1fr)); flex: 1 1 auto; }
+  .rank-list li, .activity-list li { display: flex; align-items: center; min-width: 0; }
+  .rank-list li button, .activity-list li button { align-items: center; }
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+  .rail-panel { padding: 10px 8px; }
+  .rank-list button, .activity-list button { gap: 6px; }
+  .rank-list button img { width: 24px; flex-basis: 24px; }
+}
+@media (max-width: 600px) {
+  .rail-panel { padding: 14px; }
+  .rail-more { float: right; }
+  .hero-art::after { background: linear-gradient(90deg,#141416ed,#141416a8 60%,#14141650); }
 }

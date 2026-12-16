@@ -13,11 +13,16 @@ for (const [name, width, height] of [['desktop',1440,900],['wide',1920,1080],['1
       const boxes = await Promise.all(['.sidebar','.rail','.recent .save-card','.rail-panel:first-child','.rail-panel:last-child'].map(s => page.locator(s).first().boundingBox()));
       const [left, rail, card, top, activity] = boxes;
       const bottom = box => box.y + box.height;
-      expect(Math.abs(rail.width - 125)).toBeLessThanOrEqual(1);
+      expect(Math.abs(rail.width - left.width)).toBeLessThanOrEqual(1);
       expect(Math.abs(bottom(left) - bottom(rail))).toBeLessThanOrEqual(1);
       expect(Math.abs(bottom(left) - bottom(card))).toBeLessThanOrEqual(1);
       expect(Math.abs(bottom(left) - bottom(activity))).toBeLessThanOrEqual(1);
       expect(Math.abs(top.height - activity.height)).toBeLessThanOrEqual(1);
+      for (const panel of await page.locator('.rail-panel').all()) {
+        const fits = await panel.evaluate(el => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1);
+        expect(fits).toBe(true);
+      }
+      await expect(page.locator('.cover-art .art-image').first()).toHaveCSS('object-fit','contain');
       await expect(page.locator('.nav-item').first()).toHaveCSS('font-size','13px');
       await expect(page.locator('.nav-item svg').first()).toHaveCSS('width','16px');
       await expect(page.locator('.section-heading h2').first()).toHaveCSS('font-size','19px');
