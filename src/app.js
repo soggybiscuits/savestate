@@ -8,7 +8,7 @@ try {
   const saved = JSON.parse(localStorage.getItem('savestate-demo') || '{}');
   if (Array.isArray(saved.bookmarks)) state.bookmarks = saved.bookmarks.filter(id => saves.some(s => s.id === id));
   state.reduced = saved.reduced === true;
-  state.layoutVersion = ['1','2','3'].includes(saved.layoutVersion) ? saved.layoutVersion : '1';
+  state.layoutVersion = ['1','2','3','4'].includes(saved.layoutVersion) ? saved.layoutVersion : '1';
 } catch {}
 const persist = () => { try { localStorage.setItem('savestate-demo', JSON.stringify({ bookmarks: state.bookmarks, reduced: state.reduced, layoutVersion: state.layoutVersion })); } catch {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
@@ -108,7 +108,7 @@ function otherView() {
   return `<section><div class="section-heading"><h1>Help</h1></div><div class="empty"><h2>About this prototype</h2><p>Browse demo PS4 and PS5 saves, filter by platform, and bookmark saves to your library. Downloads and uploads are previews until a backend is approved.</p></div>${credits()}</section>`;
 }
 function layoutSwitch() {
-  return `<div class="layout-switch-wrap"><span class="layout-switch-label" aria-hidden="true">Layout</span><div class="layout-options" role="group" aria-label="Choose layout version">${['1','2','3'].map(v => `<button type="button" data-action="layout-version" data-version="${v}" aria-pressed="${state.layoutVersion === v}" aria-label="Version ${v} layout">V${v}</button>`).join('')}</div></div>`;
+  return `<div class="layout-switch-wrap"><span class="layout-switch-label" aria-hidden="true">Layout</span><div class="layout-options" role="group" aria-label="Choose layout version">${['1','2','3','4'].map(v => `<button type="button" data-action="layout-version" data-version="${v}" aria-pressed="${state.layoutVersion === v}" aria-label="Version ${v} layout">V${v}</button>`).join('')}</div></div>`;
 }
 function v2Navigation() {
   return `<nav class="v2-nav" aria-label="Main navigation">${nav.map(([name]) => `<button type="button" class="v2-nav-item ${state.view === name ? 'active' : ''}" data-view="${name}" ${state.view === name ? 'aria-current="page"' : ''}>${name}</button>`).join('')}</nav>`;
@@ -145,18 +145,26 @@ function v3Navigation() {
 function v3Footer() {
   return `<footer class="v3-footer"><div class="v3-footer-inner"><div class="v3-footer-brand"><button class="brand" data-view="Discover" aria-label="SaveState home in footer"><img class="brand-logo" src="${assetUrl('savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button><p>Pick up where you left off.</p><span>Free, independent community game saves.</span></div><div class="v3-footer-links"><h3>Explore</h3><button data-view="Games">Games</button><button data-view="Saves">Saves</button><button data-view="Requests">Requests</button></div><div class="v3-footer-links"><h3>Community</h3><button data-action="request">Request a save</button><button data-action="discord">Discord</button><button data-view="Help">Help &amp; credits</button></div><div class="v3-footer-links"><h3>Your account</h3><button data-view="Library">Library</button><button data-view="My Uploads">My Uploads</button><button data-view="Settings">Settings</button></div><div class="v3-footer-bottom"><span>SaveState · Independent project</span><span>Not affiliated with Sony or game publishers.</span><span>Prototype · Demo data</span></div></div></footer>`;
 }
+function v4Footer() {
+  return `<footer class="v4-footer"><div class="v4-footer-surface" aria-hidden="true"><svg viewBox="0 0 1440 112" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M0 0 Q720 220 1440 0 V112 H0 Z"/></svg></div><div class="v4-footer-inner">
+    <section class="v4-footer-cta" aria-label="Contribute to SaveState"><div><h2>Keep the game going.</h2><p>Share a save or find the progress you're missing.</p></div><div class="v4-footer-actions"><button class="secondary" data-action="request">${icon('request',17)} Request a Save</button><button class="primary" data-action="upload">${icon('upload',17)} Upload a Save</button></div></section>
+    <nav class="v4-footer-nav" aria-label="Footer navigation"><div><button data-view="Games">Games</button><button data-view="Saves">Saves</button><button data-view="Requests">Requests</button><button data-view="Library">Library</button></div><div><button data-view="My Uploads">My Uploads</button><button data-view="Settings">Settings</button><button data-action="discord">Discord</button><button data-view="Help">Help &amp; credits</button></div></nav>
+    <div class="v4-footer-bottom"><span>SaveState · Independent community project</span><button class="brand" data-view="Discover" aria-label="SaveState home in footer"><img class="brand-logo" src="${assetUrl('savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button><span>Not affiliated with Sony or game publishers.<br>Prototype · Demo data</span></div>
+    </div></footer>`;
+}
 function v3Shell(content) {
   return v2Shell(content)
     .replace('<div>Independent community game saves · Prototype</div>', `<div class="v3-banner-inner"><span class="v3-banner-icon">${icon('games',16)}</span><span>SaveState beta preview — more games, features, and save tools are on the way.</span><button data-view="Help">Learn More ${icon('chevron',13)}</button></div>`)
     .replace(v2Navigation(), v3Navigation())
-    .replace('<footer class="v2-footer"><span>SaveState · Independent community resource</span><button class="text-button" data-view="Help">Help &amp; credits</button></footer>', v3Footer());
+    .replace('<footer class="v2-footer"><span>SaveState · Independent community resource</span><button class="text-button" data-view="Help">Help &amp; credits</button></footer>', state.layoutVersion === '4' ? v4Footer() : v3Footer());
 }
 function render() {
   document.body.classList.toggle('version-2', state.layoutVersion !== '1');
-  document.body.classList.toggle('version-3', state.layoutVersion === '3');
-  const content = state.view === 'Discover' ? (state.layoutVersion === '3' ? v3Discover() : state.layoutVersion === '2' ? v2Discover() : discover()) : ['Games','Saves','Library','Trending'].includes(state.view) ? collection() : otherView();
+  document.body.classList.toggle('version-3', ['3','4'].includes(state.layoutVersion));
+  document.body.classList.toggle('version-4', state.layoutVersion === '4');
+  const content = state.view === 'Discover' ? (['3','4'].includes(state.layoutVersion) ? v3Discover() : state.layoutVersion === '2' ? v2Discover() : discover()) : ['Games','Saves','Library','Trending'].includes(state.view) ? collection() : otherView();
   if (state.layoutVersion !== '1') {
-    app.innerHTML = (state.layoutVersion === '3' ? v3Shell(content) : v2Shell(content)) + `<dialog id="dialog" aria-labelledby="dialog-title"></dialog><div class="toast" role="status" aria-live="polite"></div>` + layoutSwitch();
+    app.innerHTML = (['3','4'].includes(state.layoutVersion) ? v3Shell(content) : v2Shell(content)) + `<dialog id="dialog" aria-labelledby="dialog-title"></dialog><div class="toast" role="status" aria-live="polite"></div>` + layoutSwitch();
     document.body.classList.toggle('reduce-motion', state.reduced);
     return;
   }
@@ -236,7 +244,7 @@ document.addEventListener('click', e => {
   if (b.dataset.detail) { details(b.dataset.detail); return; }
   if (b.dataset.slide !== undefined) { slide(Number(b.dataset.slide)); document.querySelector(`[data-slide="${state.index}"]`)?.focus(); return; }
   const action = b.dataset.action;
-  if (action === 'layout-version') { if (!['1','2','3'].includes(b.dataset.version)) return; state.layoutVersion = b.dataset.version; persist(); render(); schedule(); document.querySelector(`[data-action="layout-version"][data-version="${state.layoutVersion}"]`)?.focus({preventScroll:true}); return; }
+  if (action === 'layout-version') { if (!['1','2','3','4'].includes(b.dataset.version)) return; state.layoutVersion = b.dataset.version; persist(); render(); schedule(); document.querySelector(`[data-action="layout-version"][data-version="${state.layoutVersion}"]`)?.focus({preventScroll:true}); return; }
   if (action === 'discord') { dialog('Join the Discord', '<p class="muted">The SaveState Discord invite has not been configured yet. Community access will be available once the server is ready.</p>'); return; }
   if (action === 'v2-search') { const form = document.querySelector('.v2-search'); const open = form.classList.toggle('open'); b.setAttribute('aria-expanded',String(open)); if (open) form.querySelector('input').focus(); return; }
   if (action === 'trending-prev' || action === 'trending-next') { const track = document.querySelector('.v2-trending-track'); track?.scrollBy({left:(action === 'trending-next' ? 1 : -1) * track.clientWidth, behavior: state.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); return; }
@@ -257,7 +265,7 @@ document.addEventListener('click', e => {
   }
   if (action === 'notifications') dialog('Notifications', '<p class="muted">No notifications in this demo.</p>');
   if (action === 'activity') dialog('Activity Feed', `<p class="muted">Demo activity</p>${activityList()}`);
-  if (action === 'account') dialog('Account', '<p class="muted">Guest session. Accounts will be available after backend approval.</p>' + (state.layoutVersion === '3' ? '<div class="dialog-options"><button class="secondary" data-view="My Uploads">My Uploads</button><button class="secondary" data-view="Settings">Settings</button><button class="secondary" data-view="Help">Help</button></div>' : ''));
+  if (action === 'account') dialog('Account', '<p class="muted">Guest session. Accounts will be available after backend approval.</p>' + (['3','4'].includes(state.layoutVersion) ? '<div class="dialog-options"><button class="secondary" data-view="My Uploads">My Uploads</button><button class="secondary" data-view="Settings">Settings</button><button class="secondary" data-view="Help">Help</button></div>' : ''));
   if (action === 'menu') { const open = document.querySelector(state.layoutVersion !== '1' ? '.v2-nav' : '.sidebar').classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); }
 });
 document.addEventListener('submit', e => {
