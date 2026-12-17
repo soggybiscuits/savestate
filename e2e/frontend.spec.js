@@ -130,3 +130,69 @@ test('public artwork credits identify sources without changing the homepage', as
   await expect(page.getByRole('link', { name: 'SteamGridDB · ABH20' })).toHaveAttribute('href', 'https://www.steamgriddb.com/grid/244054');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
 });
+
+
+for (const [name,width,height] of [['desktop',1440,900],['wide',1920,1080],['1440p',2560,1440],['mobile',390,844]]) {
+  test(`centered V2 layout at ${name}`, async ({page}, info) => {
+    await page.setViewportSize({width,height});
+    await page.goto('/');
+    const toggle = page.getByRole('switch',{name:'Version 2 layout'});
+    await expect(toggle).toHaveAttribute('aria-checked','false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked','true');
+    await expect(page.locator('body')).toHaveClass(/version-2/);
+    await expect(page.locator('.sidebar')).toHaveCount(0);
+    await expect(page.getByRole('heading',{name:'Trending This Week'})).toBeVisible();
+    await expect(page.locator('.v2-trending-card')).toHaveCount(10);
+    await expect(page.locator('.recent .save-card')).toHaveCount(10);
+    await expect(page.locator('.brand-logo')).toHaveAttribute('src',/savestate-logo\.svg$/);
+    const geometry = await page.locator('.layout').boundingBox();
+    expect(geometry.width).toBeLessThanOrEqual(1328.1);
+    expect(Math.abs(geometry.x - (width-geometry.width)/2)).toBeLessThanOrEqual(1);
+    if(width===2560) expect(geometry.width/width).toBeCloseTo(.519,2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const broken = await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete || !i.naturalWidth).length);
+    expect(broken).toBe(0);
+    await page.screenshot({path:info.outputPath(`v2-${name}.png`),fullPage:true});
+    await page.reload();
+    await expect(toggle).toHaveAttribute('aria-checked','true');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked','false');
+    await expect(page.locator('.sidebar')).toHaveCount(1);
+  });
+}
+test('V2 navigation, shared state, search and save details',async({page})=>{
+  await page.goto('/');
+  const toggle=page.getByRole('switch',{name:'Version 2 layout'});
+  await page.getByRole('button',{name:'View Details'}).click();
+  await page.getByRole('button',{name:'Bookmark',exact:true}).click();
+  await page.getByRole('button',{name:'Close dialog'}).click();
+  await toggle.click();
+  await page.getByRole('button',{name:'Library',exact:true}).click();
+  await expect(page.locator('.save-card')).toHaveCount(1);
+  await page.getByRole('button',{name:'Toggle search'}).click();
+  await page.getByRole('searchbox').fill('Elden');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.locator('.save-card')).toHaveCount(2);
+  await page.locator('#platform-filter').selectOption('PS5');
+  await expect(page.locator('.save-card')).toHaveCount(1);
+  await toggle.click();
+  await expect(page.locator('.save-card')).toHaveCount(1);
+  await toggle.click();
+  await page.getByRole('button',{name:'Discover',exact:true}).click();
+  await page.locator('.v2-trending-card').first().click();
+  await expect(page.getByRole('dialog',{name:'Elden Ring'})).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Request a Save',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'New request'})).toBeVisible();
+});
+test('V2 mobile navigation and upload controls',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await page.getByRole('switch',{name:'Version 2 layout'}).click();
+  await page.getByRole('button',{name:'Toggle navigation'}).click();
+  await page.getByRole('button',{name:'My Uploads',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'My Uploads'})).toBeVisible();
+  await page.getByRole('button',{name:'Upload a Save',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'New upload'})).toBeVisible();
+});
