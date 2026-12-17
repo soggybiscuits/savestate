@@ -753,12 +753,12 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
 /* V4: alternate curved footer. V3.1's slant remains untouched. */
 .layout-options { grid-template-columns:repeat(4,1fr); }
 .version-4 .layout,.version-4 .layout:has(.recent) { padding-bottom:76px; }
-.version-4 .v4-footer { --footer-color:#222428; --footer-curve:clamp(58px,7vw,132px); position:relative; isolation:isolate; margin-top:0; padding-top:calc(var(--footer-curve)*.48); color:#c1c6ce; }
+.version-4 .v4-footer { --footer-color:#20252d; --footer-curve:clamp(58px,7vw,132px); position:relative; isolation:isolate; margin-top:0; padding-top:calc(var(--footer-curve)*.48); color:#c1c6ce; }
 .version-4 .v4-footer-surface { position:absolute; z-index:-1; inset:0; pointer-events:none; color:var(--footer-color); }
 .version-4 .v4-footer-surface svg { display:block; width:100%; height:var(--footer-curve); }
-.version-4 .v4-footer-surface::after { content:""; position:absolute; inset:calc(var(--footer-curve) - 1px) 0 0; background-color:var(--footer-color); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520'%3E%3Cpath fill='%2326292d' d='M120 0H820L1070 156Q1110 180 1084 228L900 520H620L815 210Q827 190 804 176L540 0Z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:min(80%,1400px) auto; background-position:right bottom; }
+.version-4 .v4-footer-surface::after { content:""; position:absolute; inset:calc(var(--footer-curve) - 1px) 0 0; background-color:var(--footer-color); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520'%3E%3Cpath fill='%23262c35' d='M120 0H820L1070 156Q1110 180 1084 228L900 520H620L815 210Q827 190 804 176L540 0Z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:min(80%,1400px) auto; background-position:right bottom; }
 .version-4 .v4-footer-inner { width:min(var(--v2-width),calc(100% - 2 * var(--v2-gutter))); margin:auto; padding:0 0 86px; }
-.version-4 .v4-footer-cta { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:148px; padding:32px 38px; border:1px solid #424750; border-radius:14px; background:linear-gradient(115deg,#2b3038,#282b31); box-shadow:0 15px 36px #0004; }
+.version-4 .v4-footer-cta { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:148px; padding:32px 38px; border:1px solid #424750; border-radius:14px; background:linear-gradient(115deg,#2b323c,#262c35); box-shadow:0 15px 36px #0004; }
 .version-4 .v4-footer-cta h2 { margin:0 0 8px; font-size:clamp(24px,1.8vw,36px); font-weight:700; letter-spacing:-.035em; color:var(--text); }
 .version-4 .v4-footer-cta p { color:#bdc1c8; font-size:14px; line-height:1.5; }
 .version-4 .v4-footer-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
@@ -786,3 +786,16 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
  .version-4 .v4-footer-nav { padding:25px 0 21px; }
  .layout-options button { min-width:32px; padding:0 6px; }
 }
+
+/* V4.1 — community and voluntary project support. */
+.version-4 .support-copy { min-width:0; }
+.version-4 .support-note { display:block; margin-top:9px; font-size:12px; color:#a1a8b3; line-height:1.5; }
+.version-4 .v4-footer-cta { border-color:#424b58; }
+.version-4 .v4-footer-actions { flex-shrink:0; }
+.version-4 .support-action { text-decoration:none; }
+.version-4 .support-action.secondary { background:#20252d; border-color:#535d69; }
+.version-4 .support-action.secondary:hover { background:#323b47; border-color:#808b99; }
+.version-4 .v4-footer-nav button,.version-4 .v4-footer-bottom { color:#a1a8b3; }
+.version-4 .v4-footer-nav button:hover { color:var(--yellow); }
+@media(max-width:1050px) { .version-4 .v4-footer-cta { flex-direction:column; align-items:flex-start; gap:20px; } .version-4 .v4-footer-actions { flex-shrink:1; } }
+@media(max-width:600px) { .version-4 .v4-footer-actions { gap:8px; } .version-4 .support-action { min-height:38px; padding:0 10px; font-size:12px; } }
