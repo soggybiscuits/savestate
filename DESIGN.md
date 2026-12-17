@@ -17,3 +17,13 @@ Right-panel headings, thumbnails, timestamps and entry spacing must remain compa
 
 ## PlayStation focus and scalable credits
 PS4 and PS5 are the primary platforms. Prioritize them in discovery, upload forms, filters and future compatibility metadata (title ID, region, system/game version, DLC and any resign/import requirements). PC/Xbox remain optional filters for future expansion, not launch priorities. All current saves are illustrative. At 2560×1440, scale navigation, controls, rails and headings to roughly 150% of the earlier desktop dimensions, using responsive CSS rather than forced zoom. Keep global attribution brief in Help; store individual artwork sources and contributors in catalog records, exposed via collapsible credits in game and save details. Future backend should store asset-level attribution metadata rather than hand-maintained site-wide lists.
+
+## Design reference process
+Owner-selected reference library: https://styles.refero.design/. Consult relevant real-product examples before proposing visual changes; use them as comparative evidence, not templates to copy. Preserve explicit owner decisions unless a new proposal is approved.
+
+- [Linear](https://styles.refero.design/style/90ce5883-bb24-4466-93f7-801cd617b0d1): restrained dark surfaces, compact spacing, controlled contrast and clear action hierarchy.
+- [LogoArchive](https://styles.refero.design/style/b63cc4ca-52c6-4b70-9a5a-cb04bae15edb): distinctive compact marks, monochromatic legibility and disciplined use of a yellow accent.
+- [Lamborghini](https://styles.refero.design/style/c9c5be5a-aaa1-4338-9681-8378d2e24fbd): consider for cinematic art-led presentation rather than decorative dashboard UI.
+- [teenage engineering](https://styles.refero.design/style/aecf9dda-5cba-4dc7-9e73-59b65d895cdf): consider for intentional industrial typography and geometry.
+
+For logo proposals, explore an original, compact symbol and custom upright uppercase wordmark, legible at header and favicon sizes. Avoid copying reference logos, generic esports styling, paint strokes, and needless effects. Retain the existing mark until the owner approves a replacement. Review rendered designs at target desktop and mobile resolutions before release.
