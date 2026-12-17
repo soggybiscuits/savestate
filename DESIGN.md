@@ -62,3 +62,6 @@ Keep the full-width curved transition and raised community panel, but soften the
 
 ### V4.11 — shared page and footer geometry
 Keep the graphite backdrop and shallow curve. Add a bottom-anchored layer of overlapping 43-degree graphite planes to the entire document, fading in above the footer and continuing behind it. The masked footer surface uses a translucent graphite tint chosen to preserve roughly the previous visible base color while letting the same underlying geometry remain visible. No independent footer pattern or restart at the curve. Preserve content, logo, navigation and previous versions.
+
+### V4.12 — asymmetric graphite composition
+Remove the opposing plane clusters. Keep a single upper-right group and a single lower-left group continuing across the footer boundary, at distinctly different heights. Preserve diagonal light, quiet negative space, the translucent footer and all foreground content. No mirrored or paired side decorations.
