@@ -38,3 +38,20 @@ The Pages workflow builds and tests on pushes to `main`, then publishes `dist/` 
 ## Local Phase 2 foundation
 
 An opt-in local Supabase foundation is available. See [local development](docs/backend/LOCAL-DEVELOPMENT.md). The frontend still uses demo data and uploads remain disabled.
+
+## Local Phase 2B frontend
+
+The default `npm run dev` and GitHub Pages build remain the approved demo. To use the local backend on Windows with Docker Desktop running
+
+```sh
+npm ci
+npm run local:start
+npm run local:seed
+npm run dev:local
+```
+
+Open the loopback address printed by the server. Local mode supports email/password accounts, catalog browsing, bookmarks and requests. Seeded catalog entries are test fixtures without downloadable files or fabricated counts. Local email confirmation is disabled for testing. The local browser client uses only the local anonymous key, obtained in memory by the development server. The static build contains no local credentials.
+
+Run `npm run test:local` and `npm run test:local:browser` with the stack running and the catalog seeded. Stop the development server with Ctrl+C, then run `npm run local:stop`. See [local backend guidance](docs/backend/LOCAL-DEVELOPMENT.md) for containment details.
+
+Uploads, downloads, scanning and moderation remain disabled in local mode. No hosted services are configured.
