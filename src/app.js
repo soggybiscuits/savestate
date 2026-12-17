@@ -3,13 +3,14 @@ import { saves, filterSaves, ranked, formatCount, wrapIndex } from './data.js';
 import { catalog, steamMetadata, assetUrl } from './catalog.js';
 
 const nav = [['Discover','compass'],['Games','games'],['Saves','saves'],['Requests','request'],['Library','library'],['My Uploads','upload'],['Settings','settings'],['Help','help']];
-const state = { view: 'Discover', index: 0, query: '', platform: 'All', bookmarks: [], requests: [], uploads: [], reduced: false };
+const state = { view: 'Discover', index: 0, query: '', platform: 'All', bookmarks: [], requests: [], uploads: [], reduced: false, layoutVersion: '1' };
 try {
   const saved = JSON.parse(localStorage.getItem('savestate-demo') || '{}');
   if (Array.isArray(saved.bookmarks)) state.bookmarks = saved.bookmarks.filter(id => saves.some(s => s.id === id));
   state.reduced = saved.reduced === true;
+  state.layoutVersion = saved.layoutVersion === '2' ? '2' : '1';
 } catch {}
-const persist = () => { try { localStorage.setItem('savestate-demo', JSON.stringify({ bookmarks: state.bookmarks, reduced: state.reduced })); } catch {} };
+const persist = () => { try { localStorage.setItem('savestate-demo', JSON.stringify({ bookmarks: state.bookmarks, reduced: state.reduced, layoutVersion: state.layoutVersion })); } catch {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const app = document.querySelector('#app');
 const topSaves = ranked(saves).slice(0,3);
@@ -106,14 +107,47 @@ function otherView() {
   if (state.view === 'Settings') return `<section><div class="section-heading"><h1>Settings</h1></div><label class="setting"><input type="checkbox" id="motion" ${state.reduced ? 'checked' : ''}> Reduce motion</label></section>`;
   return `<section><div class="section-heading"><h1>Help</h1></div><div class="empty"><h2>About this prototype</h2><p>Browse demo PS4 and PS5 saves, filter by platform, and bookmark saves to your library. Downloads and uploads are previews until a backend is approved.</p></div>${credits()}</section>`;
 }
+function layoutSwitch() {
+  const isV2 = state.layoutVersion === '2';
+  return `<div class="layout-switch-wrap"><span class="layout-switch-label" aria-hidden="true">Layout</span><button class="layout-switch" type="button" role="switch" aria-checked="${isV2}" aria-label="Version 2 layout" title="Switch between dashboard and centered layout" data-action="layout-version"><span class="layout-switch-thumb" aria-hidden="true"></span><span aria-hidden="true">V1</span><span aria-hidden="true">V2</span></button></div>`;
+}
+function v2Navigation() {
+  return `<nav class="v2-nav" aria-label="Main navigation">${nav.map(([name]) => `<button type="button" class="v2-nav-item ${state.view === name ? 'active' : ''}" data-view="${name}" ${state.view === name ? 'aria-current="page"' : ''}>${name}</button>`).join('')}</nav>`;
+}
+function v2Trending() {
+  return `<section class="v2-trending" aria-labelledby="v2-trending-title"><div class="section-heading"><h2 id="v2-trending-title">Trending This Week</h2><div class="v2-section-actions"><button class="text-button" data-view="Saves">View all ${icon('chevron',15)}</button>${ib('left','Previous trending saves','trending-prev')}${ib('chevron','Next trending saves','trending-next')}</div></div>
+    <div class="v2-trending-track" tabindex="0" aria-label="Ranked saves">${ranked(saves).slice(0,10).map((s,i) => `<button type="button" class="v2-trending-card" data-detail="${s.id}" aria-label="Rank ${i+1}: ${esc(s.game)} — ${esc(s.title)}">
+      <span class="v2-trending-cover">${art(s)}<span class="v2-rank ${i<3?'top-three':''}">${i+1}</span><span class="platform">${esc(s.platform)}</span></span>
+      <span class="v2-game-name">${esc(s.game)}</span><span class="v2-save-name">${esc(s.title)}</span><span class="v2-downloads">${icon('download',12)} ${formatCount(s.downloads)} downloads</span></button>`).join('')}</div></section>`;
+}
+function v2Discover() {
+  return `<div class="v2-intro"><div><p class="v2-kicker">SAVESTATE</p><h2>Game saves for PS4 and PS5.</h2><p class="v2-subtitle">Discover, download and share free community game saves.</p></div><div class="v2-intro-actions"><button class="secondary" data-action="request">${icon('request',16)} Request a Save</button></div></div>
+  ${hero()}${v2Trending()}<section class="recent"><div class="section-heading"><h2>Recently Uploaded</h2><button class="text-button" data-view="Saves">View all ${icon('chevron',15)}</button></div><div class="card-grid">${saves.slice(0,10).map(s => card(s)).join('')}</div></section>
+  <section class="v2-activity" aria-labelledby="v2-activity-title"><div class="section-heading"><h2 id="v2-activity-title">Community Activity</h2><button class="text-button" data-action="activity">View all →</button></div>${activityList()}</section>`;
+}
+function v2Shell(content) {
+  return `<div class="v2-announcement"><div>Independent community game saves · Prototype</div></div><header class="v2-header"><div class="topbar">
+    <button class="brand" data-view="Discover" aria-label="SaveState home"><img class="brand-logo" src="${assetUrl('savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button>
+    ${v2Navigation()}
+    <div class="header-actions"><button class="primary v2-upload" data-action="upload">${icon('upload',16)} <span>Upload a Save</span></button>${ib('search','Toggle search','v2-search')}${ib('bell','Notifications','notifications')}${ib('user','Account','account')}<button class="mobile-menu icon-button" data-action="menu" aria-label="Toggle navigation" aria-expanded="false">${icon('menu')}</button></div>
+    <form class="search v2-search ${state.view === 'Saves' ? 'open' : ''}" id="search-form" role="search">${icon('search',18)}<input id="search" type="search" placeholder="Search games, saves, or platforms…" aria-label="Search games, saves, or platforms" value="${esc(state.query)}"><kbd>/</kbd></form>
+    </div></header><div class="layout"><main id="main">${content}</main></div><footer class="v2-footer"><span>SaveState · Independent community resource</span><button class="text-button" data-view="Help">Help &amp; credits</button></footer>`;
+}
 function render() {
+  document.body.classList.toggle('version-2', state.layoutVersion === '2');
+  const content = state.view === 'Discover' ? (state.layoutVersion === '2' ? v2Discover() : discover()) : ['Games','Saves','Library'].includes(state.view) ? collection() : otherView();
+  if (state.layoutVersion === '2') {
+    app.innerHTML = v2Shell(content) + `<dialog id="dialog" aria-labelledby="dialog-title"></dialog><div class="toast" role="status" aria-live="polite"></div>` + layoutSwitch();
+    document.body.classList.toggle('reduce-motion', state.reduced);
+    return;
+  }
   app.innerHTML = `<header class="topbar">
     <button class="brand" data-view="Discover" aria-label="SaveState home"><img class="brand-logo" src="${assetUrl('savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button>
     <button class="mobile-menu icon-button" data-action="menu" aria-label="Toggle navigation" aria-expanded="false">${icon('menu')}</button>
     <form class="search" id="search-form" role="search">${icon('search',18)}<input id="search" type="search" placeholder="Search games, saves, or platforms…" aria-label="Search games, saves, or platforms" value="${esc(state.query)}"><kbd>/</kbd></form>
     <div class="header-actions">${ib('bell','Notifications','notifications')}${ib('upload','Upload a save','upload')}${ib('user','Account','account')}</div>
     </header><div class="layout">${sidebar()}<main id="main">${state.view === 'Discover' ? discover() : ['Games','Saves','Library'].includes(state.view) ? collection() : otherView()}</main>${rail()}</div>
-    <dialog id="dialog" aria-labelledby="dialog-title"></dialog><div class="toast" role="status" aria-live="polite"></div>`;
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog><div class="toast" role="status" aria-live="polite"></div>` + layoutSwitch();
   document.body.classList.toggle('reduce-motion', state.reduced);
 }
 function notify(message) {
@@ -183,6 +217,9 @@ document.addEventListener('click', e => {
   if (b.dataset.detail) { details(b.dataset.detail); return; }
   if (b.dataset.slide !== undefined) { slide(Number(b.dataset.slide)); document.querySelector(`[data-slide="${state.index}"]`)?.focus(); return; }
   const action = b.dataset.action;
+  if (action === 'layout-version') { state.layoutVersion = state.layoutVersion === '2' ? '1' : '2'; persist(); render(); schedule(); document.querySelector('.layout-switch')?.focus({preventScroll:true}); return; }
+  if (action === 'v2-search') { const form = document.querySelector('.v2-search'); form.classList.toggle('open'); if (form.classList.contains('open')) form.querySelector('input').focus(); return; }
+  if (action === 'trending-prev' || action === 'trending-next') { const track = document.querySelector('.v2-trending-track'); track?.scrollBy({left:(action === 'trending-next' ? 1 : -1) * track.clientWidth, behavior: state.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); return; }
   if (action === 'prev' || action === 'next') slide(state.index + (action === 'next' ? 1 : -1), action);
   if (action === 'close') document.querySelector('#dialog').close();
   if (action === 'new') dialog('Create new', `<div class="dialog-options"><button class="secondary" data-action="upload">${icon('upload')} Upload a save</button><button class="secondary" data-action="request">${icon('request')} Request a save</button></div>`);
@@ -201,7 +238,7 @@ document.addEventListener('click', e => {
   if (action === 'notifications') dialog('Notifications', '<p class="muted">No notifications in this demo.</p>');
   if (action === 'activity') dialog('Activity Feed', `<p class="muted">Demo activity</p>${activityList()}`);
   if (action === 'account') dialog('Account', '<p class="muted">Guest session. Accounts will be available after backend approval.</p>');
-  if (action === 'menu') { const open = document.querySelector('.sidebar').classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); }
+  if (action === 'menu') { const open = document.querySelector(state.layoutVersion === '2' ? '.v2-nav' : '.sidebar').classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); }
 });
 document.addEventListener('submit', e => {
   if (e.target.id === 'search-form') {
@@ -225,7 +262,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName) && !document.querySelector('dialog[open]')) {
-    e.preventDefault(); document.querySelector('#search').focus();
+    e.preventDefault(); document.querySelector('.v2-search')?.classList.add('open'); document.querySelector('#search').focus();
   }
 });
 render(); schedule();
