@@ -24,3 +24,9 @@ Migrations create catalog, save, bookmark, request and activity tables, private 
 No archive scanner, upload endpoint, download endpoint, moderation workflow or production authentication configuration is implemented. The schema alone cannot establish that a save is safe. Keep uploads disabled until the isolation and verification gates in [UPLOAD-SECURITY.md](UPLOAD-SECURITY.md) are implemented and tested.
 
 The [original plan](PLAN.md) and its draft SQL remain for review. The migrations are the executable local foundation. The draft simulation can be checked with `npm run test:planning` without Docker.
+
+## Frontend integration
+
+Use `npm run local:seed` to add repeatable local catalog fixtures, then `npm run dev:local` to serve the interactive frontend at the printed loopback address. The normal development server and static Pages build use demo data. The local server retrieves the anonymous key in memory and never writes it to the build.
+
+Run `npm run test:local:browser` with the stack running and fixtures seeded to exercise account creation, bookmarks, requests, sign-out and the upload gate in Chromium. The test removes its temporary account and records. Upload and download delivery remain disabled.

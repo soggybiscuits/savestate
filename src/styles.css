@@ -462,3 +462,7 @@ body {
 .brand-logo { display: block; width: 100%; max-width: var(--side); height: auto; flex: 0 1 auto; }
 .brand-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px) { .brand-logo { max-width: 190px; } }
+
+/* Keep local account names within the approved sidebar width. */
+.side-foot > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-foot > svg { flex-shrink: 0; }
