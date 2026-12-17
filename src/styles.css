@@ -674,10 +674,19 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
 .version-3 .save-card .card-title { font-size:13px; }
 .version-3 .save-card .card-meta { font-size:12px; }
 .version-3 .platform { color:var(--text); border-color:#777d86; background:#0a0d11cc; }
-.version-3 .v3-footer { position:relative; isolation:isolate; margin-top:30px; background:#1b222c; border-top:0; color:#c1c6ce; }
-.version-3 .v3-footer::before { content:""; position:absolute; z-index:-1; top:-49px; left:0; right:0; height:50px; background:#1b222c; clip-path:polygon(0 0,35% 0,39% 100%,100% 100%,100% 100%,0 100%); }
-.version-3 .v3-footer::after { content:""; position:absolute; top:-49px; left:0; width:35%; height:2px; background:linear-gradient(90deg,#fcc40000,#fcc400a8); pointer-events:none; }
-.version-3 .v3-footer-inner { width:min(var(--v2-width),calc(100% - 2 * var(--v2-gutter))); margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; padding:48px 0 94px; }
+/* V3.1: one uninterrupted diagonal, with quiet tonal geometry behind the links.
+   The clipping is confined to the footer; the content starts below the slant. */
+.version-3 .v3-footer {
+  --footer-rise:clamp(32px,4vw,88px);
+  position:relative; isolation:isolate; margin-top:16px; padding-top:var(--footer-rise);
+  background-color:#222428; border:0; color:#c1c6ce;
+  clip-path:polygon(0 var(--footer-rise),100% 0,100% 100%,0 100%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520'%3E%3Cpath fill='%23282a2e' d='M120 0H820L1070 156Q1110 180 1084 228L900 520H620L815 210Q827 190 804 176L540 0Z'/%3E%3Cpath fill='%2325272b' d='M820 0H1200V520H900L1084 228Q1110 180 1070 156Z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-size:min(80%,1400px) auto; background-position:right center;
+}
+.version-3 .v3-footer::before,.version-3 .v3-footer::after { content:none; }
+
+.version-3 .v3-footer-inner { width:min(var(--v2-width),calc(100% - 2 * var(--v2-gutter))); margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; padding:32px 0 94px; }
 .version-3 .v3-footer-brand .brand { max-width:220px; margin:0 0 18px; }
 .version-3 .v3-footer-brand p { color:#f5f6f8; font-size:19px; font-weight:700; margin-bottom:7px; }
 .version-3 .v3-footer-brand span:not(.brand-label) { font-size:13px; color:#a6aeb8; }
@@ -736,8 +745,7 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
  .version-3 .v3-section-note { display:none; }
  .version-3 .card-grid,.version-3 .recent .card-grid { gap:10px; }
  .version-3 .save-card .card-game { font-size:14px; }
- .version-3 .v3-footer-inner { grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 14px; padding:32px 0 90px; }
- .version-3 .v3-footer::before { top:-29px; height:30px; }
- .version-3 .v3-footer::after { top:-29px; }
+ .version-3 .v3-footer-inner { grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 14px; padding:22px 0 90px; }
+ .version-3 .v3-footer { --footer-rise:30px; margin-top:8px; background-size:auto 100%; }
  .version-3 .v3-footer-bottom { flex-direction:column; gap:8px; }
 }
