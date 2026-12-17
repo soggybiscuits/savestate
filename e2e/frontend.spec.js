@@ -220,7 +220,8 @@ for (const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mo
     expect(footer.clip).toMatch(/^polygon\(0px [\d.]+px, 100% 0px, 100% 100%, 0px 100%\)$/);
     expect(footer.geometry).toContain('image/svg+xml');
     expect(footer.width).toBeCloseTo(width,0);
-    expect(footer.contentTop).toBeGreaterThanOrEqual(footer.padding);
+    // CSS layout is quantized to fractional pixels; allow less than 1px of rounding.
+    expect(footer.contentTop).toBeGreaterThanOrEqual(footer.padding - 1);
     expect(footer.before).toBe('none');
     expect(footer.after).toBe('none');
     await expect(page.locator('body')).toHaveCSS('background-color','rgb(10, 13, 17)');
