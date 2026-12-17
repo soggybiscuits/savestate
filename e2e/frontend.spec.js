@@ -277,16 +277,17 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     expect(await page.locator('.brand-logo').first().evaluate(el=>el.complete && el.naturalWidth>0)).toBe(true);
     await expect(page.locator('.v3-footer')).toHaveCount(0);
     await expect(page.locator('.v4-footer-cta')).toBeVisible();
-    await expect(page.locator('.v4-footer-surface svg path')).toHaveAttribute('d','M0 0 Q720 220 1440 0 V112 H0 Z');
+    await expect(page.locator('.v4-footer-surface')).toHaveCSS('mask-image',/C300 55 500 72 720 72/);
     const footer=await page.locator('.v4-footer').evaluate(el=>{
-      const surface=el.querySelector('.v4-footer-surface'), curve=surface.querySelector('svg').getBoundingClientRect(), card=el.querySelector('.v4-footer-cta').getBoundingClientRect();
-      return {width:el.getBoundingClientRect().width,curveTop:curve.top,curveBottom:curve.bottom,cardTop:card.top,cardBottom:card.bottom,background:getComputedStyle(surface,'::after').backgroundColor};
+      const surface=el.querySelector('.v4-footer-surface'), rect=surface.getBoundingClientRect(), card=el.querySelector('.v4-footer-cta').getBoundingClientRect(), style=getComputedStyle(surface), curveHeight=parseFloat(style.maskSize.split(',')[0].trim().split(' ')[1]);
+      return {width:el.getBoundingClientRect().width,curveTop:rect.top,curveBottom:rect.top+curveHeight,cardTop:card.top,cardBottom:card.bottom,background:style.backgroundColor,maskRepeat:style.maskRepeat};
     });
     expect(footer.width).toBeCloseTo(width,0);
     expect(footer.cardTop).toBeGreaterThan(footer.curveTop);
     expect(footer.cardTop).toBeLessThan(footer.curveBottom);
     expect(footer.cardBottom).toBeGreaterThan(footer.curveBottom);
     expect(footer.background).toBe('rgb(43, 48, 56)');
+    expect(footer.maskRepeat).toBe('no-repeat, no-repeat');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({path:info.outputPath(`v4-${name}.png`),fullPage:true});
     await expect(page.locator('.v4-footer-cta')).toContainText('Help keep SaveState free.');

@@ -56,3 +56,6 @@ Introduce sparse translucent rounded-square planes at three scales, primarily in
 
 ### V4.9 — layered graphite alternative
 Try the owner's directional-light reference in neutral graphite instead of green. Large overlapping, cropped solid planes cast soft shadows; thin edge highlights and broad diagonal illumination create depth without competing with content. Keep the V4.8 translucent-square asset available for comparison or rollback, and retain existing foreground shadows. No layout, footer, branding or navigation changes.
+
+### V4.10 — continuous graphite footer
+Keep the full-width curved transition and raised community panel, but soften the curve and remove the separate footer geometry. One masked graphite surface spans the entire footer, with the same diagonal lighting direction as the page backdrop. The mask's two regions overlap by one pixel to avoid a seam. Keep existing footer color, links, logo, layout and previous versions.
