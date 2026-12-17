@@ -267,6 +267,10 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     await page.goto('/');
     await page.getByRole('button',{name:'Version 4 layout'}).click();
     await expect(page.locator('body')).toHaveClass(/version-4/);
+    await expect(page.locator('.brand-logo').first()).toHaveAttribute('src',/savestate-wordmark-v4\.svg$/);
+    await expect(page.locator('.v4-footer-bottom .brand-logo')).toHaveAttribute('src',/savestate-wordmark-v4\.svg$/);
+    await expect(page.locator('.brand-logo').first()).toBeVisible();
+    expect(await page.locator('.brand-logo').first().evaluate(el=>el.complete && el.naturalWidth>0)).toBe(true);
     await expect(page.locator('.v3-footer')).toHaveCount(0);
     await expect(page.locator('.v4-footer-cta')).toBeVisible();
     await expect(page.locator('.v4-footer-surface svg path')).toHaveAttribute('d','M0 0 Q720 220 1440 0 V112 H0 Z');
@@ -292,6 +296,7 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     await expect(page.getByRole('button',{name:'Version 4 layout'})).toHaveAttribute('aria-pressed','true');
     await page.getByRole('button',{name:'Version 3 layout'}).click();
     await expect(page.locator('.v3-footer')).toBeAttached();
+    await expect(page.locator('.brand-logo').first()).toHaveAttribute('src',/savestate-logo\.svg$/);
     await expect(page.locator('.v4-footer')).toHaveCount(0);
   });
 }
