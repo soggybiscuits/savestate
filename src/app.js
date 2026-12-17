@@ -129,7 +129,7 @@ function v2Shell(content) {
   return `<div class="v2-announcement"><div>Independent community game saves · Prototype</div></div><header class="v2-header"><div class="topbar">
     <button class="brand" data-view="Discover" aria-label="SaveState home"><img class="brand-logo" src="${assetUrl('savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button>
     ${v2Navigation()}
-    <div class="header-actions"><button class="primary v2-upload" data-action="upload">${icon('upload',16)} <span>Upload a Save</span></button>${ib('search','Toggle search','v2-search')}${ib('bell','Notifications','notifications')}${ib('user','Account','account')}<button class="mobile-menu icon-button" data-action="menu" aria-label="Toggle navigation" aria-expanded="false">${icon('menu')}</button></div>
+    <div class="header-actions"><button class="primary v2-upload" data-action="upload" aria-label="Upload a Save">${icon('upload',16)} <span>Upload a Save</span></button><button class="icon-button" type="button" aria-label="Toggle search" aria-controls="search-form" aria-expanded="${state.view === 'Saves'}" data-action="v2-search">${icon('search')}</button>${ib('bell','Notifications','notifications')}${ib('user','Account','account')}<button class="mobile-menu icon-button" data-action="menu" aria-label="Toggle navigation" aria-expanded="false">${icon('menu')}</button></div>
     <form class="search v2-search ${state.view === 'Saves' ? 'open' : ''}" id="search-form" role="search">${icon('search',18)}<input id="search" type="search" placeholder="Search games, saves, or platforms…" aria-label="Search games, saves, or platforms" value="${esc(state.query)}"><kbd>/</kbd></form>
     </div></header><div class="layout"><main id="main">${content}</main></div><footer class="v2-footer"><span>SaveState · Independent community resource</span><button class="text-button" data-view="Help">Help &amp; credits</button></footer>`;
 }
@@ -218,7 +218,7 @@ document.addEventListener('click', e => {
   if (b.dataset.slide !== undefined) { slide(Number(b.dataset.slide)); document.querySelector(`[data-slide="${state.index}"]`)?.focus(); return; }
   const action = b.dataset.action;
   if (action === 'layout-version') { state.layoutVersion = state.layoutVersion === '2' ? '1' : '2'; persist(); render(); schedule(); document.querySelector('.layout-switch')?.focus({preventScroll:true}); return; }
-  if (action === 'v2-search') { const form = document.querySelector('.v2-search'); form.classList.toggle('open'); if (form.classList.contains('open')) form.querySelector('input').focus(); return; }
+  if (action === 'v2-search') { const form = document.querySelector('.v2-search'); const open = form.classList.toggle('open'); b.setAttribute('aria-expanded',String(open)); if (open) form.querySelector('input').focus(); return; }
   if (action === 'trending-prev' || action === 'trending-next') { const track = document.querySelector('.v2-trending-track'); track?.scrollBy({left:(action === 'trending-next' ? 1 : -1) * track.clientWidth, behavior: state.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); return; }
   if (action === 'prev' || action === 'next') slide(state.index + (action === 'next' ? 1 : -1), action);
   if (action === 'close') document.querySelector('#dialog').close();
@@ -262,7 +262,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName) && !document.querySelector('dialog[open]')) {
-    e.preventDefault(); document.querySelector('.v2-search')?.classList.add('open'); document.querySelector('#search').focus();
+    e.preventDefault(); document.querySelector('.v2-search')?.classList.add('open'); document.querySelector('[data-action="v2-search"]')?.setAttribute('aria-expanded','true'); document.querySelector('#search').focus();
   }
 });
 render(); schedule();
