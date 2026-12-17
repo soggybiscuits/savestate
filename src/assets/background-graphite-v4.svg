@@ -36,14 +36,5 @@
       <rect x="-120" y="-440" width="410" height="600" fill="#000" opacity=".70" filter="url(#cast)" transform="translate(-22 27)"/>
       <rect x="-120" y="-440" width="410" height="600" rx="3" fill="url(#surface)" stroke="url(#edge)" opacity=".85"/>
     </g>
-    <g transform="translate(-65 1120) rotate(43)" opacity=".82">
-      <rect x="-310" y="-210" width="475" height="420" rx="3" fill="url(#surfaceRear)" stroke="url(#edge)"/>
-      <rect x="-410" y="-120" width="480" height="380" fill="#000" opacity=".8" filter="url(#cast)" transform="translate(24 30)"/>
-      <rect x="-410" y="-120" width="480" height="380" rx="3" fill="url(#surface)" stroke="url(#edge)"/>
-    </g>
-    <g transform="translate(1460 1560) rotate(43)" opacity=".63">
-      <rect x="-180" y="-250" width="420" height="530" fill="#000" opacity=".75" filter="url(#cast)" transform="translate(-18 26)"/>
-      <rect x="-180" y="-250" width="420" height="530" rx="3" fill="url(#surface)" stroke="url(#edge)"/>
-    </g>
   </g>
 </svg>
