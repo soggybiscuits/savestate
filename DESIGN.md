@@ -44,3 +44,6 @@ Add three expandable PS4/PS5 guide cards immediately after Recently Uploaded, be
 
 ### V4.5 — typography-only wordmark
 Replace the integrated ribbon wordmark with the owner's selected Inter Bold (700) SAVE in #F5F5F5 and Urbanist Thin (100) STATE in #F2DA49, using actual font glyph outlines at equal cap height with a tight word gap. Urbanist outlines are from the upstream Urbanist-Thin.ttf at https://github.com/coreyhu/Urbanist/tree/main/fonts/ttf; no external font requests are needed. Reserve the multitone ribbon S for standalone brand marks (favicon and future X/Discord profile avatars), not the V4 header/footer wordmark. V1–V3 remain unchanged. Previous V4.3 is preserved in Git history.
+
+### V4.6 — optical wordmark spacing and footer ribbon
+Individually space the existing Inter/Urbanist glyph outlines: open the tight SAVE and word boundary, tighten the diagonal T–A/A–T combinations, and give the final T–E room. Keep type weights, colors and cap height. Replace only the V4 footer wordmark with the original transparent multitone ribbon S, 48px wide, retaining its centered placement on desktop and existing home navigation. V1–V3 and favicon unchanged.
