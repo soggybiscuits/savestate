@@ -267,8 +267,8 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     await page.goto('/');
     await page.getByRole('button',{name:'Version 4 layout'}).click();
     await expect(page.locator('body')).toHaveClass(/version-4/);
-    await expect(page.locator('body')).toHaveCSS('background-image',/background-depth-v4\.svg/);
-    const backgroundAsset = await page.request.get(new URL('src/assets/background-depth-v4.svg',page.url()).href);
+    await expect(page.locator('body')).toHaveCSS('background-image',/background-graphite-v4\.svg/);
+    const backgroundAsset = await page.request.get(new URL('src/assets/background-graphite-v4.svg',page.url()).href);
     expect(backgroundAsset.ok()).toBe(true);
     await expect(page.locator('.brand-logo').first()).toHaveAttribute('src',/savestate-wordmark-v4\.svg$/);
     await expect(page.locator('.v4-footer-bottom .brand-logo')).toHaveAttribute('src',/savestate-ribbon\.svg$/);
