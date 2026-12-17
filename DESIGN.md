@@ -38,3 +38,6 @@ Change only the V4 footer surface and matching curved transition from #20252D to
 
 ### V4.3 — integrated wordmark
 The original multitone ribbon S replaces the first S of SAVE, not a standalone icon. Its cap height matches the bold white AVE; STATE is yellow Inter ExtraLight (weight 200), converted to vector outlines for stable rendering. Retain the original favicon and V1–V3 logo. V4 header and footer use the revised SVG. No other styling changes.
+
+### V4.4 — installation guides
+Add three expandable PS4/PS5 guide cards immediately after Recently Uploaded, before the community footer. The header Installation Guides link returns to Discover from other views and scrolls to the section with keyboard focus, respecting reduced motion and closing mobile navigation. Keep V1–V3 unchanged. Guidance covers compatible PS4 USB imports, PS4 saves on PS5, and native PS5 transfer limits, with official PlayStation support links. Backups and account compatibility are emphasized; no promise of arbitrary third-party imports or enabled downloads. Save-specific instructions remain pending the real catalog and download implementation.

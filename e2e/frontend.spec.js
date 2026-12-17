@@ -300,3 +300,36 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     await expect(page.locator('.v4-footer')).toHaveCount(0);
   });
 }
+
+for (const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]) {
+  test(`V4 installation guides navigation at ${name}`,async({page},info)=>{
+    await page.setViewportSize({width,height});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/');
+    await page.getByRole('button',{name:'Version 4 layout'}).click();
+    const guide=page.locator('#installation-guides');
+    await expect(guide).toBeAttached();
+    expect(await guide.evaluate(el=>el.previousElementSibling.classList.contains('v3-recent'))).toBe(true);
+    const nav=page.getByRole('navigation',{name:'Main navigation'});
+    if(width===390) await page.getByRole('button',{name:'Toggle navigation'}).click();
+    await nav.getByRole('link',{name:'Installation Guides'}).click();
+    await expect(guide).toBeFocused();
+    await expect(guide.getByRole('heading',{name:'Installation Guides',exact:true})).toBeInViewport();
+    await expect(guide.locator('.guide-card')).toHaveCount(3);
+    await guide.locator('summary').first().click();
+    await expect(guide.locator('details').first()).toHaveAttribute('open','');
+    await expect(guide.getByRole('link',{name:'Official PS4 instructions'})).toBeVisible();
+    await guide.locator('summary').first().click();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.screenshot({path:info.outputPath(`v4-guides-${name}.png`),fullPage:true});
+    if(width===390) await page.getByRole('button',{name:'Toggle navigation'}).click();
+    await nav.getByRole('button',{name:'Games',exact:true}).click();
+    await expect(guide).toHaveCount(0);
+    if(width===390) await page.getByRole('button',{name:'Toggle navigation'}).click();
+    await nav.getByRole('link',{name:'Installation Guides'}).click();
+    await expect(guide).toBeFocused();
+    await expect(guide.getByRole('heading',{name:'Installation Guides',exact:true})).toBeInViewport();
+    await page.getByRole('button',{name:'Version 3 layout'}).click();
+    await expect(guide).toHaveCount(0);
+  });
+}
