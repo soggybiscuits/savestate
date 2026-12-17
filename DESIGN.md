@@ -50,3 +50,6 @@ Individually space the existing Inter/Urbanist glyph outlines: open the tight SA
 
 ### V4.7 — lowercase wordmark
 Switch the V4 header wordmark to lowercase savestate: white Inter Bold (700) save and gold Urbanist Thin (100) state. Use outlined lowercase glyphs with matching x-heights and baseline, retaining the natural ascenders of the t characters. Retain the multitone ribbon S in the footer, favicon and earlier layouts. No other page changes.
+
+### V4.8 — monochrome background depth
+Introduce sparse translucent rounded-square planes at three scales, primarily in the side margins. Use grayscale-only gradient fills and edge lighting at low opacity, larger cropped foreground planes, faint ambient light and soft shadows on the foreground hero, game cards and installation guides. The backdrop remains noninteractive, does not repeat, and does not change the footer, navigation or prior layout versions. No animation or added image requests beyond one local SVG asset.
