@@ -753,7 +753,7 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
 /* V4: alternate curved footer. V3.1's slant remains untouched. */
 .layout-options { grid-template-columns:repeat(4,1fr); }
 .version-4 .layout,.version-4 .layout:has(.recent) { padding-bottom:76px; }
-.version-4 .v4-footer { --footer-color:#20252d; --footer-curve:clamp(58px,7vw,132px); position:relative; isolation:isolate; margin-top:0; padding-top:calc(var(--footer-curve)*.48); color:#c1c6ce; }
+.version-4 .v4-footer { --footer-color:#2b3038; --footer-curve:clamp(58px,7vw,132px); position:relative; isolation:isolate; margin-top:0; padding-top:calc(var(--footer-curve)*.48); color:#c1c6ce; }
 .version-4 .v4-footer-surface { position:absolute; z-index:-1; inset:0; pointer-events:none; color:var(--footer-color); }
 .version-4 .v4-footer-surface svg { display:block; width:100%; height:var(--footer-curve); }
 .version-4 .v4-footer-surface::after { content:""; position:absolute; inset:calc(var(--footer-curve) - 1px) 0 0; background-color:var(--footer-color); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520'%3E%3Cpath fill='%23262c35' d='M120 0H820L1070 156Q1110 180 1084 228L900 520H620L815 210Q827 190 804 176L540 0Z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:min(80%,1400px) auto; background-position:right bottom; }
