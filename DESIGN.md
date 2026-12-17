@@ -32,3 +32,6 @@ Keep V1, V2 and V3.1 available in the floating layout selector. V4 uses V3.1's p
 
 ### V4.1 — community support footer
 V4 now has a cool graphite footer #20252D, tonal geometry #262C35, elevated support panel #2B323C, muted text #A1A8B3 and existing gold #FCC400. Preserve the continuous curved transition. Replace the contribution card with voluntary support for hosting, storage, security and development: primary Ko-fi action, secondary Discord and X actions. No paywalls or exclusive saves. Public links live in src/community.js and remain unset until confirmed by the owner; unconfigured buttons explain their status. No payment collection, secrets, or tax-deductibility claims on SaveState. V1–V3 remain unchanged and original V4 remains in Git history (20c94b568177310e07efe061a10a2b3b6e7d009e).
+
+### V4.2 — footer contrast comparison
+Change only the V4 footer surface and matching curved transition from #20252D to #2B3038. Keep the existing geometry, support panel, social actions, and earlier layout versions unchanged. V4.1 remains recoverable in Git history.
