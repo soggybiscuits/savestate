@@ -260,3 +260,34 @@ test('V3 preview Discord, navigation and account menu',async({page})=>{
   await page.getByRole('dialog').getByRole('button',{name:'My Uploads'}).click();
   await expect(page.getByRole('heading',{name:'My Uploads'})).toBeVisible();
 });
+
+for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mobile',390,844]]) {
+  test(`V4 curved footer at ${name}`,async({page},info)=>{
+    await page.setViewportSize({width,height});
+    await page.goto('/');
+    await page.getByRole('button',{name:'Version 4 layout'}).click();
+    await expect(page.locator('body')).toHaveClass(/version-4/);
+    await expect(page.locator('.v3-footer')).toHaveCount(0);
+    await expect(page.locator('.v4-footer-cta')).toBeVisible();
+    await expect(page.locator('.v4-footer-surface svg path')).toHaveAttribute('d','M0 0 Q720 220 1440 0 V112 H0 Z');
+    const footer=await page.locator('.v4-footer').evaluate(el=>{
+      const surface=el.querySelector('.v4-footer-surface'), curve=surface.querySelector('svg').getBoundingClientRect(), card=el.querySelector('.v4-footer-cta').getBoundingClientRect();
+      return {width:el.getBoundingClientRect().width,curveTop:curve.top,curveBottom:curve.bottom,cardTop:card.top,cardBottom:card.bottom,background:getComputedStyle(surface,'::after').backgroundColor};
+    });
+    expect(footer.width).toBeCloseTo(width,0);
+    expect(footer.cardTop).toBeGreaterThan(footer.curveTop);
+    expect(footer.cardTop).toBeLessThan(footer.curveBottom);
+    expect(footer.cardBottom).toBeGreaterThan(footer.curveBottom);
+    expect(footer.background).toBe('rgb(34, 36, 40)');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.screenshot({path:info.outputPath(`v4-${name}.png`),fullPage:true});
+    await page.locator('.v4-footer-cta').getByRole('button',{name:'Upload a Save'}).click();
+    await expect(page.getByRole('dialog',{name:'New upload'})).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await expect(page.getByRole('button',{name:'Version 4 layout'})).toHaveAttribute('aria-pressed','true');
+    await page.getByRole('button',{name:'Version 3 layout'}).click();
+    await expect(page.locator('.v3-footer')).toBeAttached();
+    await expect(page.locator('.v4-footer')).toHaveCount(0);
+  });
+}
