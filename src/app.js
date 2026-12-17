@@ -136,12 +136,24 @@ function v2Shell(content) {
 function v3Trending() {
   return v2Trending().replace('<h2 id="v2-trending-title">Trending This Week</h2>', `<div class="v3-heading-link"><h2 id="v2-trending-title">Trending Saves This Week</h2><button class="v3-view-arrow" data-view="Trending" aria-label="View all trending saves" title="View all trending saves">${icon('chevron',23)}</button></div>`).replace(`<button class="text-button" data-view="Saves">View all ${icon('chevron',15)}</button>`, '');
 }
+function installationGuides() {
+  return `<section class="installation-guides" id="installation-guides" aria-labelledby="installation-guides-title" tabindex="-1">
+    <div class="section-heading"><h2 id="installation-guides-title">Installation Guides</h2><span class="v3-section-note">PS4 &amp; PS5</span></div>
+    <p class="guide-intro">Find the right method for your game and console before importing a save.</p>
+    <div class="guide-grid">
+      <article class="guide-card"><div class="guide-card-top"><span class="guide-icon">${icon('games',24)}</span><span class="guide-tag">PS4</span></div><h3>Installing PS4 saves</h3><p>Import compatible PS4 saved data using a USB drive.</p><details><summary>View instructions ${icon('chevron',16)}</summary><ol><li>Check the game, region, title ID, version and account compatibility. Back up your own save first.</li><li>Connect a USB drive containing the compatible saved data.</li><li>In Settings, open Application Saved Data Management and choose the USB saved data option, then copy to system storage.</li><li>Choose the correct game and save. Confirm any overwrite only after checking your backup.</li></ol><a href="https://www.playstation.com/en-us/support/hardware/ps4-manage-storage-space/" target="_blank" rel="noopener noreferrer">Official PS4 instructions ↗</a></details></article>
+      <article class="guide-card"><div class="guide-card-top"><span class="guide-icon">${icon('games',24)}</span><span class="guide-tag">PS4 on PS5</span></div><h3>PS4 saves on PS5</h3><p>Use the PS4 saved data menu for backwards-compatible games.</p><details><summary>View instructions ${icon('chevron',16)}</summary><ol><li>Check that the save is for the PS4 edition of your game and is compatible with your account. Back up existing progress.</li><li>Connect the USB drive containing the compatible PS4 save.</li><li>Open Settings, then Saved Data and Game/App Settings. Choose Saved Data (PS4), and the USB copy option.</li><li>Choose the save and copy it to console storage. PS4-to-PS5 edition conversion depends on the game.</li></ol><a href="https://www.playstation.com/en-us/support/hardware/ps5-manage-storage-space/" target="_blank" rel="noopener noreferrer">Official PS5 storage instructions ↗</a></details></article>
+      <article class="guide-card"><div class="guide-card-top"><span class="guide-icon">${icon('save',24)}</span><span class="guide-tag">PS5</span></div><h3>Native PS5 saves</h3><p>Understand PS5 save transfers and their limitations.</p><details><summary>View instructions ${icon('chevron',16)}</summary><ol><li>Native PS5 saves do not support individual USB save imports through standard console settings.</li><li>For your own compatible saves, use PlayStation Plus cloud storage or supported console-to-console transfer.</li><li>Check the game's own cross-save or migration options. Full console restores erase existing console data and are not a routine save import method.</li></ol><a href="https://www.playstation.com/en-us/support/hardware/transfer-games-saved-data-ps4-ps5/" target="_blank" rel="noopener noreferrer">Official transfer instructions ↗</a></details></article>
+    </div>
+    <div class="guide-notice">${icon('info',20)}<div><strong>Before you import a save</strong><p>Back up your progress. Saves may be account-bound or require game-specific preparation; a matching game title alone is not enough. Never run executable files included in a save archive. SaveState downloads and save-specific installation instructions are not enabled in this preview.</p></div></div>
+  </section>`;
+}
 function v3Discover() {
   return `<section class="v2-intro v3-intro"><div><h2>Game saves for PS4 and PS5.</h2><p class="v2-subtitle">Browse, download, and share community saves, 100% free.</p></div><div class="v2-intro-actions"><button class="secondary" data-action="discord">${icon('request',17)} Join the Discord</button><button class="secondary" data-action="request">${icon('games',17)} Request a Save</button></div></section>
-  ${hero()}${v3Trending()}<section class="recent v3-recent"><div class="section-heading"><div class="v3-heading-link"><h2>Recently Uploaded</h2><button class="v3-view-arrow" data-view="Saves" aria-label="View all recently uploaded saves" title="View all recently uploaded saves">${icon('chevron',23)}</button></div><span class="v3-section-note">Latest community saves · Demo</span></div><div class="card-grid">${saves.slice(0,10).map(s => card(s)).join('')}</div></section>`;
+  ${hero()}${v3Trending()}<section class="recent v3-recent"><div class="section-heading"><div class="v3-heading-link"><h2>Recently Uploaded</h2><button class="v3-view-arrow" data-view="Saves" aria-label="View all recently uploaded saves" title="View all recently uploaded saves">${icon('chevron',23)}</button></div><span class="v3-section-note">Latest community saves · Demo</span></div><div class="card-grid">${saves.slice(0,10).map(s => card(s)).join('')}</div></section>${state.layoutVersion === '4' ? installationGuides() : ''}`;
 }
 function v3Navigation() {
-  return `<nav class="v2-nav v3-nav" aria-label="Main navigation">${nav.slice(0,5).map(([name]) => `<button type="button" class="v2-nav-item ${state.view === name || (name === 'Saves' && state.view === 'Trending') ? 'active' : ''}" data-view="${name}" ${state.view === name || (name === 'Saves' && state.view === 'Trending') ? 'aria-current="page"' : ''}>${name}</button>`).join('')}</nav>`;
+  return `<nav class="v2-nav v3-nav" aria-label="Main navigation">${nav.slice(0,5).map(([name]) => `<button type="button" class="v2-nav-item ${state.view === name || (name === 'Saves' && state.view === 'Trending') ? 'active' : ''}" data-view="${name}" ${state.view === name || (name === 'Saves' && state.view === 'Trending') ? 'aria-current="page"' : ''}>${name}</button>`).join('')}${state.layoutVersion === '4' ? '<a class="v2-nav-item guide-nav-link" href="#installation-guides" data-guide-link>Installation Guides</a>' : ''}</nav>`;
 }
 function v3Footer() {
   return `<footer class="v3-footer"><div class="v3-footer-inner"><div class="v3-footer-brand"><button class="brand" data-view="Discover" aria-label="SaveState home in footer"><img class="brand-logo" src="${assetUrl(state.layoutVersion === '4' ? 'savestate-wordmark-v4.svg' : 'savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button><p>Pick up where you left off.</p><span>Free, independent community game saves.</span></div><div class="v3-footer-links"><h3>Explore</h3><button data-view="Games">Games</button><button data-view="Saves">Saves</button><button data-view="Requests">Requests</button></div><div class="v3-footer-links"><h3>Community</h3><button data-action="request">Request a save</button><button data-action="discord">Discord</button><button data-view="Help">Help &amp; credits</button></div><div class="v3-footer-links"><h3>Your account</h3><button data-view="Library">Library</button><button data-view="My Uploads">My Uploads</button><button data-view="Settings">Settings</button></div><div class="v3-footer-bottom"><span>SaveState · Independent project</span><span>Not affiliated with Sony or game publishers.</span><span>Prototype · Demo data</span></div></div></footer>`;
@@ -239,6 +251,19 @@ function draft(kind) {
     <button class="primary" type="submit">Save draft</button></form>`);
 }
 document.addEventListener('click', e => {
+  const guideLink = e.target.closest('[data-guide-link]');
+  if (guideLink && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    if (state.view !== 'Discover') navigate('Discover');
+    const target = document.getElementById('installation-guides');
+    if (target) {
+      document.querySelector('.v3-nav')?.classList.remove('open');
+      document.querySelector('[data-action="menu"]')?.setAttribute('aria-expanded','false');
+      target.focus({preventScroll:true});
+      target.scrollIntoView({behavior: state.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
+    }
+    return;
+  }
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.view) { navigate(b.dataset.view); return; }
   if (b.dataset.game) {
