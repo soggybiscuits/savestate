@@ -35,3 +35,6 @@ V4 now has a cool graphite footer #20252D, tonal geometry #262C35, elevated supp
 
 ### V4.2 — footer contrast comparison
 Change only the V4 footer surface and matching curved transition from #20252D to #2B3038. Keep the existing geometry, support panel, social actions, and earlier layout versions unchanged. V4.1 remains recoverable in Git history.
+
+### V4.3 — integrated wordmark
+The original multitone ribbon S replaces the first S of SAVE, not a standalone icon. Its cap height matches the bold white AVE; STATE is yellow Inter ExtraLight (weight 200), converted to vector outlines for stable rendering. Retain the original favicon and V1–V3 logo. V4 header and footer use the revised SVG. No other styling changes.
