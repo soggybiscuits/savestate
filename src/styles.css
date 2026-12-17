@@ -834,3 +834,11 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
  .version-4 .guide-card h3 { font-size:18px; }
  .version-4 .guide-intro { margin-top:0; }
 }
+
+/* V4.8 — restrained monochrome depth behind foreground content. */
+body.version-4 { background-color:#0a0d11; background-image:url('./assets/background-depth-v4.svg'); background-repeat:no-repeat; background-position:center 82px; background-size:100% auto; }
+.version-4 .layout { position:relative; }
+.version-4 .hero-section .hero { box-shadow:0 14px 40px #0006; }
+.version-4 .v2-trending-card .v2-trending-cover,.version-4 .save-card,.version-4 .guide-card { box-shadow:0 8px 22px #0004; }
+@media(min-width:1800px) { body.version-4 { background-size:100% auto; } }
+@media(max-width:820px) { body.version-4 { background-size:150% auto; background-position:center 65px; } }
