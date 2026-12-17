@@ -136,10 +136,10 @@ for (const [name,width,height] of [['desktop',1440,900],['wide',1920,1080],['144
   test(`centered V2 layout at ${name}`, async ({page}, info) => {
     await page.setViewportSize({width,height});
     await page.goto('/');
-    const toggle = page.getByRole('switch',{name:'Version 2 layout'});
-    await expect(toggle).toHaveAttribute('aria-checked','false');
+    const toggle = page.getByRole('button',{name:'Version 2 layout'});
+    await expect(toggle).toHaveAttribute('aria-pressed','false');
     await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-checked','true');
+    await expect(toggle).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('body')).toHaveClass(/version-2/);
     await expect(page.locator('.sidebar')).toHaveCount(0);
     await expect(page.getByRole('heading',{name:'Trending This Week'})).toBeVisible();
@@ -155,15 +155,15 @@ for (const [name,width,height] of [['desktop',1440,900],['wide',1920,1080],['144
     expect(broken).toBe(0);
     await page.screenshot({path:info.outputPath(`v2-${name}.png`),fullPage:true});
     await page.reload();
-    await expect(toggle).toHaveAttribute('aria-checked','true');
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-checked','false');
+    await expect(toggle).toHaveAttribute('aria-pressed','true');
+    await page.getByRole('button',{name:'Version 1 layout'}).click();
+    await expect(toggle).toHaveAttribute('aria-pressed','false');
     await expect(page.locator('.sidebar')).toHaveCount(1);
   });
 }
 test('V2 navigation, shared state, search and save details',async({page})=>{
   await page.goto('/');
-  const toggle=page.getByRole('switch',{name:'Version 2 layout'});
+  const toggle=page.getByRole('button',{name:'Version 2 layout'});
   await page.getByRole('button',{name:'View Details'}).click();
   await page.getByRole('button',{name:'Bookmark',exact:true}).click();
   await page.getByRole('button',{name:'Close dialog'}).click();
@@ -176,7 +176,7 @@ test('V2 navigation, shared state, search and save details',async({page})=>{
   await expect(page.locator('.save-card')).toHaveCount(2);
   await page.locator('#platform-filter').selectOption('PS5');
   await expect(page.locator('.save-card')).toHaveCount(1);
-  await toggle.click();
+  await page.getByRole('button',{name:'Version 1 layout'}).click();
   await expect(page.locator('.save-card')).toHaveCount(1);
   await toggle.click();
   await page.getByRole('button',{name:'Discover',exact:true}).click();
@@ -189,10 +189,63 @@ test('V2 navigation, shared state, search and save details',async({page})=>{
 test('V2 mobile navigation and upload controls',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
-  await page.getByRole('switch',{name:'Version 2 layout'}).click();
+  await page.getByRole('button',{name:'Version 2 layout'}).click();
   await page.getByRole('button',{name:'Toggle navigation'}).click();
   await page.getByRole('button',{name:'My Uploads',exact:true}).click();
   await expect(page.getByRole('heading',{name:'My Uploads'})).toBeVisible();
   await page.getByRole('button',{name:'Upload a Save',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'New upload'})).toBeVisible();
+});
+
+for (const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mobile',390,844]]) {
+  test(`V3 marked reference at ${name}`, async ({page},info)=>{
+    await page.setViewportSize({width,height});
+    await page.goto('/');
+    await page.getByRole('button',{name:'Version 3 layout'}).click();
+    await expect(page.locator('body')).toHaveClass(/version-3/);
+    await expect(page.locator('.v3-banner-inner')).toContainText('SaveState beta preview');
+    await expect(page.locator('.v3-banner-inner').getByRole('button',{name:'Learn More'})).toBeVisible();
+    await expect(page.locator('.v2-kicker')).toHaveCount(0);
+    await expect(page.locator('.v3-intro').getByRole('button',{name:'Join the Discord'})).toBeVisible();
+    await expect(page.locator('.v3-intro').getByRole('button',{name:'Request a Save'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Trending Saves This Week'})).toBeVisible();
+    await expect(page.locator('.v3-heading-link').getByRole('button',{name:'View all trending saves'})).toBeVisible();
+    await expect(page.locator('.v2-trending .text-button')).toHaveCount(0);
+    await expect(page.locator('.v2-activity')).toHaveCount(0);
+    await expect(page.locator('.v3-footer')).toHaveCSS('background-color','rgb(27, 34, 44)');
+    await expect(page.locator('body')).toHaveCSS('background-color','rgb(10, 13, 17)');
+    await expect(page.locator('.v3-footer .v3-footer-brand')).toBeAttached();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const layout=await page.locator('.layout').boundingBox();
+    expect(layout.width).toBeLessThanOrEqual(1328.1);
+    expect(Math.abs(layout.x-(width-layout.width)/2)).toBeLessThanOrEqual(1);
+    if(width===2560) {
+      const track=await page.locator('.v2-trending-track').boundingBox();
+      const fifth=await page.locator('.v2-trending-card').nth(4).boundingBox();
+      expect(Math.abs(fifth.x+fifth.width-(track.x+track.width))).toBeLessThanOrEqual(2);
+    }
+    await page.screenshot({path:info.outputPath(`v3-${name}.png`),fullPage:true});
+    await page.reload();
+    await expect(page.getByRole('button',{name:'Version 3 layout'})).toHaveAttribute('aria-pressed','true');
+    await page.getByRole('button',{name:'View all trending saves'}).click();
+    await expect(page.getByRole('heading',{name:'Trending Saves This Week'})).toBeVisible();
+    await expect(page.locator('.save-card')).toHaveCount(10);
+    await page.getByRole('button',{name:'Version 2 layout'}).click();
+    await expect(page.locator('body')).not.toHaveClass(/version-3/);
+    await page.getByRole('button',{name:'Version 1 layout'}).click();
+    await expect(page.locator('.sidebar')).toBeAttached();
+  });
+}
+test('V3 preview Discord, navigation and account menu',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Version 3 layout'}).click();
+  await page.locator('.v3-intro').getByRole('button',{name:'Join the Discord'}).click();
+  await expect(page.getByRole('dialog',{name:'Join the Discord'})).toContainText('invite has not been configured');
+  await page.keyboard.press('Escape');
+  await page.locator('.v3-intro').getByRole('button',{name:'Request a Save'}).click();
+  await expect(page.getByRole('dialog',{name:'New request'})).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Account',exact:true}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'My Uploads'}).click();
+  await expect(page.getByRole('heading',{name:'My Uploads'})).toBeVisible();
 });
