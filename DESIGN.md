@@ -41,3 +41,6 @@ The original multitone ribbon S replaces the first S of SAVE, not a standalone i
 
 ### V4.4 — installation guides
 Add three expandable PS4/PS5 guide cards immediately after Recently Uploaded, before the community footer. The header Installation Guides link returns to Discover from other views and scrolls to the section with keyboard focus, respecting reduced motion and closing mobile navigation. Keep V1–V3 unchanged. Guidance covers compatible PS4 USB imports, PS4 saves on PS5, and native PS5 transfer limits, with official PlayStation support links. Backups and account compatibility are emphasized; no promise of arbitrary third-party imports or enabled downloads. Save-specific instructions remain pending the real catalog and download implementation.
+
+### V4.5 — typography-only wordmark
+Replace the integrated ribbon wordmark with the owner's selected Inter Bold (700) SAVE in #F5F5F5 and Urbanist Thin (100) STATE in #F2DA49, using actual font glyph outlines at equal cap height with a tight word gap. Urbanist outlines are from the upstream Urbanist-Thin.ttf at https://github.com/coreyhu/Urbanist/tree/main/fonts/ttf; no external font requests are needed. Reserve the multitone ribbon S for standalone brand marks (favicon and future X/Discord profile avatars), not the V4 header/footer wordmark. V1–V3 remain unchanged. Previous V4.3 is preserved in Git history.
