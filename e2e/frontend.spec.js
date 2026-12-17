@@ -212,7 +212,18 @@ for (const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mo
     await expect(page.locator('.v3-heading-link').getByRole('button',{name:'View all trending saves'})).toBeVisible();
     await expect(page.locator('.v2-trending .text-button')).toHaveCount(0);
     await expect(page.locator('.v2-activity')).toHaveCount(0);
-    await expect(page.locator('.v3-footer')).toHaveCSS('background-color','rgb(27, 34, 44)');
+    await expect(page.locator('.v3-footer')).toHaveCSS('background-color','rgb(34, 36, 40)');
+    const footer = await page.locator('.v3-footer').evaluate(el => {
+      const style = getComputedStyle(el);
+      return { clip: style.clipPath, geometry: style.backgroundImage, width: el.getBoundingClientRect().width, contentTop: el.querySelector('.v3-footer-inner').getBoundingClientRect().top-el.getBoundingClientRect().top, padding: parseFloat(style.paddingTop), before: getComputedStyle(el,'::before').content, after: getComputedStyle(el,'::after').content };
+    });
+    expect(footer.clip).toMatch(/^polygon\(0px [\d.]+px, 100% 0px, 100% 100%, 0px 100%\)$/);
+    expect(footer.geometry).toContain('image/svg+xml');
+    expect(footer.width).toBeCloseTo(width,0);
+    // CSS layout is quantized to fractional pixels; allow less than 1px of rounding.
+    expect(footer.contentTop).toBeGreaterThanOrEqual(footer.padding - 1);
+    expect(footer.before).toBe('none');
+    expect(footer.after).toBe('none');
     await expect(page.locator('body')).toHaveCSS('background-color','rgb(10, 13, 17)');
     await expect(page.locator('.v3-footer .v3-footer-brand')).toBeAttached();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
