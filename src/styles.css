@@ -767,7 +767,8 @@ body.version-3 { --background:#0a0d11; --panel:#141921; --charcoal:#2e3039; --sl
 .version-4 .v4-footer-nav button { padding:3px 0; font-size:14px; color:#d4d7dc; text-align:left; }
 .version-4 .v4-footer-nav button:hover { color:var(--yellow); }
 .version-4 .v4-footer-bottom { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; padding:26px 0 0; border-top:1px solid #ffffff16; font-size:12px; color:#adb3bc; line-height:1.6; }
-.version-4 .v4-footer-bottom .brand { width:172px; margin:0; }
+.version-4 .v4-footer-bottom .brand { width:48px; margin:0; }
+.version-4 .v4-footer-bottom .brand-logo { width:48px; height:auto; }
 .version-4 .v4-footer-bottom > span:last-child { text-align:right; }
 @media(max-width:820px) {
  .version-4 .layout,.version-4 .layout:has(.recent) { padding-bottom:48px; }
