@@ -278,11 +278,15 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     expect(footer.cardTop).toBeGreaterThan(footer.curveTop);
     expect(footer.cardTop).toBeLessThan(footer.curveBottom);
     expect(footer.cardBottom).toBeGreaterThan(footer.curveBottom);
-    expect(footer.background).toBe('rgb(34, 36, 40)');
+    expect(footer.background).toBe('rgb(32, 37, 45)');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({path:info.outputPath(`v4-${name}.png`),fullPage:true});
-    await page.locator('.v4-footer-cta').getByRole('button',{name:'Upload a Save'}).click();
-    await expect(page.getByRole('dialog',{name:'New upload'})).toBeVisible();
+    await expect(page.locator('.v4-footer-cta')).toContainText('Help keep SaveState free.');
+    for (const [label,title,message] of [['Support SaveState','Support SaveState','No payments are being accepted'],['Discord','Join the Discord','invite has not been configured'],['X','SaveState on X','profile has not been configured']]) {
+      await page.locator('.v4-footer-cta').getByRole('button',{name:label,exact:true}).click();
+      await expect(page.getByRole('dialog',{name:title})).toContainText(message);
+      await page.keyboard.press('Escape');
+    }
     await page.keyboard.press('Escape');
     await page.reload();
     await expect(page.getByRole('button',{name:'Version 4 layout'})).toHaveAttribute('aria-pressed','true');
