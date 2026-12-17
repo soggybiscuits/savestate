@@ -120,6 +120,10 @@ test('public artwork credits identify sources without changing the homepage', as
   await expect(page.locator('.credits-section')).toContainText('not affiliated');
   await page.getByRole('button', { name: 'Discover', exact: true }).click();
   await expect(page.locator('.brand')).toContainText('SAVESTATE');
+  await expect(page.locator('.brand-logo')).toBeVisible();
+  await expect(page.locator('.brand-logo')).toHaveAttribute('src', /savestate-logo\.svg$/);
+  expect(await page.locator('.brand-logo').evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', './src/assets/savestate-icon.svg');
   await expect(page.locator('[data-view="My Uploads"] + .side-new')).toBeVisible();
   await page.getByRole('button', { name: 'View Details' }).click();
   await page.getByText('Artwork & source credits', { exact: true }).click();

@@ -1,4 +1,4 @@
-import { icon, mark } from './icons.js';
+import { icon } from './icons.js';
 import { saves, filterSaves, ranked, formatCount, wrapIndex } from './data.js';
 import { catalog, steamMetadata, assetUrl } from './catalog.js';
 
@@ -108,7 +108,7 @@ function otherView() {
 }
 function render() {
   app.innerHTML = `<header class="topbar">
-    <button class="brand" data-view="Discover" aria-label="SaveState home"><span class="brand-mark">${mark}</span><span>SAVE<span class="brand-state">STATE</span></span></button>
+    <button class="brand" data-view="Discover" aria-label="SaveState home"><img class="brand-logo" src="${assetUrl('savestate-logo.svg')}" alt=""><span class="brand-label">SAVESTATE</span></button>
     <button class="mobile-menu icon-button" data-action="menu" aria-label="Toggle navigation" aria-expanded="false">${icon('menu')}</button>
     <form class="search" id="search-form" role="search">${icon('search',18)}<input id="search" type="search" placeholder="Search games, saves, or platforms…" aria-label="Search games, saves, or platforms" value="${esc(state.query)}"><kbd>/</kbd></form>
     <div class="header-actions">${ib('bell','Notifications','notifications')}${ib('upload','Upload a save','upload')}${ib('user','Account','account')}</div>
