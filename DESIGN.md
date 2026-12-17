@@ -53,3 +53,6 @@ Switch the V4 header wordmark to lowercase savestate: white Inter Bold (700) sav
 
 ### V4.8 — monochrome background depth
 Introduce sparse translucent rounded-square planes at three scales, primarily in the side margins. Use grayscale-only gradient fills and edge lighting at low opacity, larger cropped foreground planes, faint ambient light and soft shadows on the foreground hero, game cards and installation guides. The backdrop remains noninteractive, does not repeat, and does not change the footer, navigation or prior layout versions. No animation or added image requests beyond one local SVG asset.
+
+### V4.9 — layered graphite alternative
+Try the owner's directional-light reference in neutral graphite instead of green. Large overlapping, cropped solid planes cast soft shadows; thin edge highlights and broad diagonal illumination create depth without competing with content. Keep the V4.8 translucent-square asset available for comparison or rollback, and retain existing foreground shadows. No layout, footer, branding or navigation changes.
