@@ -47,3 +47,6 @@ Replace the integrated ribbon wordmark with the owner's selected Inter Bold (700
 
 ### V4.6 — optical wordmark spacing and footer ribbon
 Individually space the existing Inter/Urbanist glyph outlines: open the tight SAVE and word boundary, tighten the diagonal T–A/A–T combinations, and give the final T–E room. Keep type weights, colors and cap height. Replace only the V4 footer wordmark with the original transparent multitone ribbon S, 48px wide, retaining its centered placement on desktop and existing home navigation. V1–V3 and favicon unchanged.
+
+### V4.7 — lowercase wordmark
+Switch the V4 header wordmark to lowercase savestate: white Inter Bold (700) save and gold Urbanist Thin (100) state. Use outlined lowercase glyphs with matching x-heights and baseline, retaining the natural ascenders of the t characters. Retain the multitone ribbon S in the footer, favicon and earlier layouts. No other page changes.
