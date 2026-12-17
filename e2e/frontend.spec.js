@@ -270,6 +270,10 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     await expect(page.locator('body')).toHaveCSS('background-image',/background-graphite-v4\.svg/);
     const backgroundAsset = await page.request.get(new URL('src/assets/background-graphite-v4.svg',page.url()).href);
     expect(backgroundAsset.ok()).toBe(true);
+    await expect(page.locator('body')).toHaveCSS('background-image',/background-graphite-continuation-v4\.svg/);
+    await expect(page.locator('body')).toHaveCSS('background-position',/^50% 100%,/);
+    const continuationAsset = await page.request.get(new URL('src/assets/background-graphite-continuation-v4.svg',page.url()).href);
+    expect(continuationAsset.ok()).toBe(true);
     await expect(page.locator('.brand-logo').first()).toHaveAttribute('src',/savestate-wordmark-v4\.svg$/);
     await expect(page.locator('.v4-footer-bottom .brand-logo')).toHaveAttribute('src',/savestate-ribbon\.svg$/);
     await expect(page.locator('.v4-footer-bottom .brand-logo')).toHaveCSS('width','48px');
@@ -286,7 +290,7 @@ for(const [name,width,height] of [['desktop',1440,900],['1440p',2560,1440],['mob
     expect(footer.cardTop).toBeGreaterThan(footer.curveTop);
     expect(footer.cardTop).toBeLessThan(footer.curveBottom);
     expect(footer.cardBottom).toBeGreaterThan(footer.curveBottom);
-    expect(footer.background).toBe('rgb(43, 48, 56)');
+    expect(footer.background).toBe('rgba(58, 63, 71, 0.68)');
     expect(footer.maskRepeat).toBe('no-repeat, no-repeat');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({path:info.outputPath(`v4-${name}.png`),fullPage:true});
