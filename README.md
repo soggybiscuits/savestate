@@ -34,3 +34,7 @@ The Pages workflow builds and tests on pushes to `main`, then publishes `dist/` 
 - The hero cycles the three highest-ranked demo saves and pauses while focused or hovered. System and in-app reduced-motion settings disable cycling.
 - Covers and logos use SteamGridDB and Steam assets. Screenshots and descriptions come from Steam store data. See [asset credits](ASSET-CREDITS.md) for sources and redistribution considerations.
 - No backend, accounts, live statistics, file delivery or external services are implemented. Backend planning remains subject to owner approval.
+
+## Local Phase 2 foundation
+
+An opt-in local Supabase foundation is available. See [local development](docs/backend/LOCAL-DEVELOPMENT.md). The frontend still uses demo data and uploads remain disabled.
